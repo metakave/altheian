@@ -274,18 +274,21 @@ async def run_gdelt_ingestion_task():
                     await session.flush()
 
                 art_hash = doc.get("url_hash") or f"hash-gdelt-{int(datetime.utcnow().timestamp())}-{idx}"
-                article = Article(
-                    outlet_id=outlet.id,
-                    url_hash=art_hash,
-                    original_url=doc.get("url", ""),
-                    title=doc.get("title") or "GDELT Bangladesh Report",
-                    author=doc.get("author") or "Staff Reporter",
-                    article_type="news",
-                    content_text=doc.get("content_text", "")[:3000],
-                    published_at=datetime.utcnow()
-                )
-                session.add(article)
-                await session.flush()
+                art_query = await session.execute(select(Article).where(Article.url_hash == art_hash))
+                article = art_query.scalar_one_or_none()
+                if not article:
+                    article = Article(
+                        outlet_id=outlet.id,
+                        url_hash=art_hash,
+                        original_url=doc.get("url", ""),
+                        title=doc.get("title") or "GDELT Bangladesh Report",
+                        author=doc.get("author") or "Staff Reporter",
+                        article_type="news",
+                        content_text=doc.get("content_text", "")[:3000],
+                        published_at=datetime.utcnow()
+                    )
+                    session.add(article)
+                    await session.flush()
 
                 analysis_data = articles_analyses[idx] if idx < len(articles_analyses) else {}
                 ta = TopicArticle(
@@ -393,18 +396,21 @@ async def run_direct_feed_ingestion_task():
                     await session.flush()
 
                 art_hash = doc.get("url_hash") or f"hash-{int(datetime.utcnow().timestamp())}-{idx}"
-                article = Article(
-                    outlet_id=outlet.id,
-                    url_hash=art_hash,
-                    original_url=doc.get("url", ""),
-                    title=doc.get("title") or "Live News Article",
-                    author=doc.get("author"),
-                    article_type=doc.get("article_type", "news"),
-                    content_text=doc.get("content_text", "")[:3000],
-                    published_at=datetime.utcnow()
-                )
-                session.add(article)
-                await session.flush()
+                art_query = await session.execute(select(Article).where(Article.url_hash == art_hash))
+                article = art_query.scalar_one_or_none()
+                if not article:
+                    article = Article(
+                        outlet_id=outlet.id,
+                        url_hash=art_hash,
+                        original_url=doc.get("url", ""),
+                        title=doc.get("title") or "Live News Article",
+                        author=doc.get("author"),
+                        article_type=doc.get("article_type", "news"),
+                        content_text=doc.get("content_text", "")[:3000],
+                        published_at=datetime.utcnow()
+                    )
+                    session.add(article)
+                    await session.flush()
 
                 analysis_data = articles_analyses[idx] if idx < len(articles_analyses) else {}
                 ta = TopicArticle(
