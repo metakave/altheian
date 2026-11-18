@@ -44,7 +44,7 @@ export default function AboutPage() {
         <section className="bg-[#ffffff] rounded-3xl border border-[#130f40]/15 p-8 sm:p-12 mb-10 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
-              <Image src="/logo-mark-a.png" alt="Emblem" width={16} height={16} className="object-contain" />
+              <Image src="/altheian-logo.svg" alt="Emblem" width={10} height={20} className="h-4 w-auto object-contain" />
               <span>{lang === "bn" ? "আলথিয়ানের মূল রূপরেখা ও দর্শন" : "The Altheian Mission & Blueprint"}</span>
             </div>
             <div className="hidden sm:block">

@@ -1,16 +1,6 @@
 @import "tailwindcss";
 
-:root, [data-theme="paper"] {
-  --background: #f7f4ee; /* Warm light beige / tactile newsprint */
-  --foreground: #1c1917; /* Deep warm stone */
-  --card-bg: #ffffff;
-  --card-border: #eae4d8;
-  --accent-primary: #047857;
-  --header-bg: rgba(247, 244, 238, 0.92);
-  --footer-bg: #ece6da;
-}
-
-[data-theme="blue"] {
+:root, [data-theme="blue"] {
   --background: #f0f7fc; /* Elegant soft ice blue matching logo badge */
   --foreground: #0c2340; /* Deep nautical navy */
   --card-bg: #ffffff;
@@ -18,6 +8,16 @@
   --accent-primary: #003060;
   --header-bg: rgba(240, 247, 252, 0.94);
   --footer-bg: #e2eff8;
+}
+
+[data-theme="paper"] {
+  --background: #f7f4ee; /* Warm light beige / tactile newsprint */
+  --foreground: #1c1917; /* Deep warm stone */
+  --card-bg: #ffffff;
+  --card-border: #eae4d8;
+  --accent-primary: #047857;
+  --header-bg: rgba(247, 244, 238, 0.92);
+  --footer-bg: #ece6da;
 }
 
 body {

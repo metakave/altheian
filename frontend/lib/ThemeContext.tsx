@@ -11,13 +11,13 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: "paper",
+  theme: "blue",
   setTheme: () => {},
   toggleTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ColorTheme>("paper");
+  const [theme, setThemeState] = useState<ColorTheme>("blue");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -27,7 +27,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       setThemeState(stored);
       document.documentElement.setAttribute("data-theme", stored);
     } else {
-      document.documentElement.setAttribute("data-theme", "paper");
+      setThemeState("blue");
+      document.documentElement.setAttribute("data-theme", "blue");
     }
   }, []);
 

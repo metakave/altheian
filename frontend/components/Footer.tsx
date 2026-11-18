@@ -83,11 +83,11 @@ export default function Footer({ lang = "bilingual" }: FooterProps) {
                   : "bg-[#ded5c5] border border-[#cdc3b2]"
               }`}>
                 <Image
-                  src="/logo-mark-a.png"
-                  alt="Altheian Emblem"
-                  width={26}
-                  height={26}
-                  className="object-contain"
+                  src="/altheian-logo.svg"
+                  alt="Altheian Official Symbol"
+                  width={14}
+                  height={28}
+                  className="h-6 w-auto object-contain"
                 />
               </div>
               <div className="flex items-center">

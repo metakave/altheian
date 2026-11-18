@@ -28,11 +28,11 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
                 : "bg-[#e8e2d5] border border-[#ded5c5]"
             }`}>
               <Image
-                src="/logo-mark-a.png"
-                alt="Altheian Emblem"
-                width={28}
-                height={28}
-                className="object-contain"
+                src="/altheian-logo.svg"
+                alt="Altheian Symbol"
+                width={15}
+                height={30}
+                className="h-6 w-auto object-contain"
                 priority
               />
             </div>
