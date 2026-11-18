@@ -15,6 +15,7 @@ class GDELTClient:
     def __init__(self):
         self.client = httpx.AsyncClient(
             timeout=30.0,
+            follow_redirects=True,
             headers={
                 "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
                 "Accept": "application/json"
@@ -112,12 +113,16 @@ class GDELTClient:
                             if not url.startswith("http"):
                                 continue
 
-                            # Check if related to Bangladesh
-                            is_bangladesh = (
-                                "bangladesh" in url.lower() or 
-                                ".bd" in url.lower() or 
-                                (len(row) > 53 and row[53] == "BG") or
-                                "BG" in row
+                            # Check genuine Bangladesh news
+                            is_bangladesh = any(dom in url.lower() for dom in [
+                                ".bd", "prothomalo", "thedailystar", "dhakatribune", 
+                                "banglatribune", "ittefaq", "bdnews24", "tbsnews", 
+                                "daily-sun", "newagebd", "jugantor", "kalerkantho", 
+                                "samakal", "newsnextbd", "unb", "bssnews"
+                            ]) or (
+                                "bangladesh" in url.lower() and not any(bad in url.lower() for bad in [
+                                    "dailystar.co.uk", "express.co.uk", "mirror.co.uk", "thesun.co.uk", "independent.co.uk"
+                                ])
                             )
 
                             if is_bangladesh and url not in seen_urls:
