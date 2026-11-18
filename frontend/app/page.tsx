@@ -7,6 +7,7 @@ import {
   TopicCard 
 } from "@/lib/api";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import LiveNewspaperRadar from "@/components/LiveNewspaperRadar";
 import { 
   ArrowRight, 
@@ -314,14 +315,7 @@ export default function HomePage() {
 
       </main>
 
-      {/* Footer */}
-      <footer className="mt-16 border-t border-[#ded5c5] bg-[#ece6da] py-8 text-center text-xs text-stone-600">
-        <p className="font-serif font-bold text-stone-800 text-sm mb-1">ALTHEIAN</p>
-        <p>© 2026 Altheian Intelligence • Multi-Source News Verification & Comparative Analysis</p>
-        <p className="mt-1 text-stone-500">
-          Designed for high-speed, clutter-free public interest news consumption.
-        </p>
-      </footer>
+      <Footer lang={lang} />
     </div>
   );
 }

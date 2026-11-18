@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { 
   ShieldCheck, 
   Sparkles, 
@@ -321,9 +322,7 @@ export default function AboutPage() {
 
       </main>
 
-      <footer className="border-t border-[#130f40]/20 bg-[#ece6da] py-6 text-center text-xs text-[#130f40] font-semibold">
-        <p>Altheian Intelligence • Multi-Source News Verification & Framing Analysis Mandate</p>
-      </footer>
+      <Footer lang={lang} />
     </div>
   );
 }

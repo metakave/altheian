@@ -4,6 +4,7 @@ import { useState, useEffect, use } from "react";
 import Link from "next/link";
 import { fetchTopicBySlug, Topic } from "@/lib/api";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import EvidenceBox from "@/components/EvidenceBox";
 import DiscrepancyMatrix from "@/components/DiscrepancyMatrix";
 import SourceComparisonTable from "@/components/SourceComparisonTable";
@@ -222,9 +223,7 @@ export default function TopicDetailPage({ params }: { params: Promise<{ slug: st
 
       </main>
 
-      <footer className="border-t border-[#130f40]/20 bg-[#ece6da] py-6 text-center text-xs text-[#130f40] font-semibold">
-        <p>Altheian Intelligence • Multi-Source News Verification & Framing Analysis Mandate</p>
-      </footer>
+      <Footer lang={lang} />
     </div>
   );
 }

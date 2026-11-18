@@ -47,11 +47,15 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
             </Link>
 
             <Link
-              href="/#methodology"
-              className="flex items-center gap-1.5 text-stone-600 hover:text-stone-900 transition-colors"
+              href="/methodology"
+              className={`flex items-center gap-1.5 transition-colors ${
+                pathname === "/methodology" 
+                  ? "text-emerald-800 font-bold border-b-2 border-emerald-700 pb-0.5" 
+                  : "text-stone-600 hover:text-stone-900"
+              }`}
             >
               <SlidersHorizontal className="w-4 h-4" />
-              {lang === "bn" ? "নিরপেক্ষতার মানদণ্ড" : "Methodology"}
+              {lang === "bn" ? "পদ্ধতি ও মানদণ্ড" : "Methodology"}
             </Link>
 
             <Link
