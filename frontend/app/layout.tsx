@@ -30,7 +30,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`} data-theme="blue">
-      <body className="min-h-full flex flex-col bg-[#f0f7fc] text-[#0c2340] font-sans transition-colors duration-300">
+      <body className="min-h-full flex flex-col bg-[#f1f6fb] text-[#002244] font-sans transition-colors duration-300">
         <ThemeProvider>
           {children}
         </ThemeProvider>

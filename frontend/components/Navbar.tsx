@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useTheme } from "@/lib/ThemeContext";
-import { Newspaper, SlidersHorizontal, LayoutDashboard, Globe, Info } from "lucide-react";
+import { Newspaper, SlidersHorizontal, Globe, Info } from "lucide-react";
 
 interface NavbarProps {
   lang: "en" | "bn" | "bilingual";
@@ -16,7 +16,11 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
   const { theme } = useTheme();
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-[#f7f4ee]/90 border-b border-[#eae4d8] transition-colors">
+    <header className={`sticky top-0 z-50 backdrop-blur-md border-b transition-colors ${
+      theme === "blue" 
+        ? "bg-white/95 border-[#e2edf6] shadow-2xs" 
+        : "bg-[#f7f4ee]/90 border-[#eae4d8]"
+    }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           
@@ -90,22 +94,12 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
               <Info className="w-4 h-4" />
               {lang === "bn" ? "আমাদের সম্পর্কে" : "About Us"}
             </Link>
-
-            <Link
-              href="/admin"
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                pathname.startsWith("/admin")
-                  ? "bg-stone-900 text-[#f7f4ee] shadow-xs"
-                  : "bg-[#ece6db] text-stone-800 hover:bg-[#e4ddcf] border border-[#ded5c5]"
-              }`}
-            >
-              <LayoutDashboard className="w-3.5 h-3.5" />
-              {lang === "bn" ? "সম্পাদকীয় CMS" : "Editorial CMS"}
-            </Link>
           </nav>
 
           {/* Language Switcher */}
-          <div className="flex items-center gap-1 bg-[#ebe4d7] p-1 rounded-xl border border-[#ded5c5] text-xs">
+          <div className={`flex items-center gap-1 p-1 rounded-xl border text-xs ${
+            theme === "blue" ? "bg-[#dceff8] border-[#bcdbf0]" : "bg-[#ebe4d7] border-[#ded5c5]"
+          }`}>
             <Globe className="w-3.5 h-3.5 ml-1.5 text-stone-500" />
             <button
               onClick={() => setLang("bilingual")}

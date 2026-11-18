@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 :root, [data-theme="blue"] {
-  --background: #f0f7fc; /* Elegant soft ice blue matching logo badge */
-  --foreground: #0c2340; /* Deep nautical navy */
-  --card-bg: #ffffff;
-  --card-border: #cde0f0;
-  --accent-primary: #003060;
-  --header-bg: rgba(240, 247, 252, 0.94);
-  --footer-bg: #e2eff8;
+  --background: #f1f6fb; /* Ultra-clean soft cool ice tint, ZERO beige/yellow */
+  --foreground: #002244; /* High-contrast deep brand navy */
+  --card-bg: #ffffff; /* Pure crisp white card */
+  --card-border: #d4e5f2; /* Soft crisp blue border */
+  --accent-primary: #003060; /* Altheian authority navy */
+  --accent-cyan: #0b82c6; /* Altheian electric cyan */
+  --header-bg: #ffffff; /* Pure crisp white header */
+  --footer-bg: #e6f1f8; /* Cool airy blue footer */
 }
 
 [data-theme="paper"] {
@@ -16,6 +17,7 @@
   --card-bg: #ffffff;
   --card-border: #eae4d8;
   --accent-primary: #047857;
+  --accent-cyan: #0b82c6;
   --header-bg: rgba(247, 244, 238, 0.92);
   --footer-bg: #ece6da;
 }
@@ -35,6 +37,17 @@ body {
   height: 8px;
 }
 
+[data-theme="blue"] ::-webkit-scrollbar-track {
+  background: #f1f6fb;
+}
+[data-theme="blue"] ::-webkit-scrollbar-thumb {
+  background: #bcd8ed;
+  border-radius: 4px;
+}
+[data-theme="blue"] ::-webkit-scrollbar-thumb:hover {
+  background: #9bc3e2;
+}
+
 [data-theme="paper"] ::-webkit-scrollbar-track {
   background: #f7f4ee;
 }
@@ -46,61 +59,83 @@ body {
   background: #c8bead;
 }
 
-[data-theme="blue"] ::-webkit-scrollbar-track {
-  background: #f0f7fc;
-}
-[data-theme="blue"] ::-webkit-scrollbar-thumb {
-  background: #bcd8ed;
-  border-radius: 4px;
-}
-[data-theme="blue"] ::-webkit-scrollbar-thumb:hover {
-  background: #9bc3e2;
-}
-
 /* =========================================================
-   BLUISH THEME ADAPTIVE SYSTEM
-   Matches with Altheian Logo (#003060, #0b82c6, #dceff8)
+   ALTHEIAN BLUE THEME SYSTEM
+   Complete elimination of beige in favor of crisp white,
+   deep navy (#002244, #003060), soft sky (#dceff8, #f1f6fb),
+   and electric cyan (#0B82C6)
    ========================================================= */
 
+/* 1. Header: Pure Crisp White */
+[data-theme="blue"] header {
+  background-color: #ffffff !important;
+  border-bottom-color: #dbe8f3 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 32, 64, 0.04);
+}
+
+/* 2. Main Page Background: Cool Ice White Tint (Zero Yellow/Beige) */
 [data-theme="blue"] .bg-\[\#f7f4ee\] {
-  background-color: #f0f7fc !important;
+  background-color: #f1f6fb !important;
 }
 
-[data-theme="blue"] .bg-\[\#ece6da\] {
-  background-color: #e2eff8 !important;
+/* 3. Cards & Surfaces */
+[data-theme="blue"] .bg-white,
+[data-theme="blue"] .bg-\[\#ffffff\] {
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 8px -2px rgba(0, 48, 96, 0.05);
 }
 
-[data-theme="blue"] .bg-\[\#ece6db\],
-[data-theme="blue"] .bg-\[\#ebe4d7\] {
-  background-color: #dceff8 !important;
-}
-
+/* 4. Secondary Card Sections & Sub-containers (formerly beige #fbf9f5) */
 [data-theme="blue"] .bg-\[\#fbf9f5\] {
-  background-color: #f7fbfe !important;
+  background-color: #f6fafe !important;
 }
 
+/* 5. Pill Badges & Secondary Buttons (formerly beige #ece6db, #ebe4d7, #ede6da, #e8e2d5) */
+[data-theme="blue"] .bg-\[\#ece6db\],
+[data-theme="blue"] .bg-\[\#ebe4d7\],
+[data-theme="blue"] .bg-\[\#ede6da\],
+[data-theme="blue"] .bg-\[\#e8e2d5\],
+[data-theme="blue"] .bg-\[\#e4ddcf\] {
+  background-color: #dceff8 !important;
+  color: #003060 !important;
+}
+
+/* 6. Media Source & Outlet Tags (formerly beige #f2ece0) */
 [data-theme="blue"] .bg-\[\#f2ece0\] {
-  background-color: #e3f0fa !important;
+  background-color: #e4f1fa !important;
+  color: #002b4d !important;
+  border-color: #c9e0f2 !important;
 }
 
-/* Borders */
+/* 7. Footer: Cool Airy Blue Tint (formerly beige #ece6da) */
+[data-theme="blue"] footer,
+[data-theme="blue"] .bg-\[\#ece6da\] {
+  background-color: #e6f1f8 !important;
+  border-top-color: #cee0ee !important;
+}
+
+/* 8. All Borders: Cool Slate-Blue (formerly brownish beige) */
 [data-theme="blue"] .border-\[\#ded5c5\],
 [data-theme="blue"] .border-\[\#eae4d8\],
 [data-theme="blue"] .border-\[\#e5dcce\],
 [data-theme="blue"] .border-\[\#eee8db\],
-[data-theme="blue"] .border-\[\#f0ece2\] {
-  border-color: #cde0f0 !important;
+[data-theme="blue"] .border-\[\#f0ece2\],
+[data-theme="blue"] .border-\[\#d8cfbf\],
+[data-theme="blue"] .border-\[\#cdc3b2\] {
+  border-color: #d0e2f0 !important;
 }
 
 [data-theme="blue"] .border-\[\#130f40\]\/15,
-[data-theme="blue"] .border-\[\#130f40\]\/20 {
-  border-color: rgba(0, 48, 96, 0.15) !important;
+[data-theme="blue"] .border-\[\#130f40\]\/20,
+[data-theme="blue"] .border-\[\#130f40\]\/10 {
+  border-color: #d0e2f0 !important;
 }
 
-/* Typography Colors */
+/* 9. Typography Colors: High Contrast Deep Navy (Zero Muddy Brown) */
 [data-theme="blue"] .text-stone-900,
-[data-theme="blue"] .text-\[\#130f40\] {
-  color: #002244 !important;
+[data-theme="blue"] .text-\[\#130f40\],
+[data-theme="blue"] .text-\[\#1c1917\] {
+  color: #002040 !important;
 }
 
 [data-theme="blue"] .text-stone-800 {
@@ -108,22 +143,22 @@ body {
 }
 
 [data-theme="blue"] .text-stone-700 {
-  color: #1e3d59 !important;
+  color: #163654 !important;
 }
 
 [data-theme="blue"] .text-stone-600 {
-  color: #2b5073 !important;
+  color: #24496d !important;
 }
 
 [data-theme="blue"] .text-stone-500 {
-  color: #4a7194 !important;
+  color: #4a7094 !important;
 }
 
 [data-theme="blue"] .text-stone-400 {
-  color: #6a8ea8 !important;
+  color: #7296b7 !important;
 }
 
-/* Emerald Accents to Altheian Logo Blue Palette */
+/* 10. Emerald/Green Accents Mapped to Altheian Deep Navy & Cyan */
 [data-theme="blue"] .text-emerald-800,
 [data-theme="blue"] .text-emerald-900,
 [data-theme="blue"] .text-emerald-950 {
@@ -137,18 +172,20 @@ body {
 [data-theme="blue"] .hover\:text-emerald-800:hover,
 [data-theme="blue"] .hover\:text-emerald-900:hover,
 [data-theme="blue"] .hover\:text-emerald-950:hover {
-  color: #002244 !important;
+  color: #001c38 !important;
 }
 
 [data-theme="blue"] .bg-emerald-800,
 [data-theme="blue"] .bg-emerald-900,
 [data-theme="blue"] .bg-emerald-950 {
   background-color: #003060 !important;
+  color: #ffffff !important;
 }
 
 [data-theme="blue"] .bg-emerald-50 {
   background-color: #dceff8 !important;
   color: #003060 !important;
+  border-color: #bcdbf0 !important;
 }
 
 [data-theme="blue"] .border-emerald-200 {
