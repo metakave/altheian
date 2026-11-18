@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Newspaper, ShieldCheck, SlidersHorizontal, LayoutDashboard, Globe, Info } from "lucide-react";
+import { useTheme } from "@/lib/ThemeContext";
+import { Newspaper, SlidersHorizontal, LayoutDashboard, Globe, Info } from "lucide-react";
 
 interface NavbarProps {
   lang: "en" | "bn" | "bilingual";
@@ -11,6 +13,7 @@ interface NavbarProps {
 
 export default function Navbar({ lang, setLang }: NavbarProps) {
   const pathname = usePathname();
+  const { theme } = useTheme();
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-[#f7f4ee]/90 border-b border-[#eae4d8] transition-colors">
@@ -18,15 +21,33 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
         <div className="flex items-center justify-between h-16">
           
           {/* Logo & Brand */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-800 via-teal-800 to-stone-900 flex items-center justify-center text-[#f7f4ee] shadow-sm group-hover:scale-105 transition-transform">
-              <ShieldCheck className="w-6 h-6" />
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
+            <div className={`w-10 h-10 rounded-xl flex items-center justify-center p-1.5 shadow-xs group-hover:scale-105 transition-all ${
+              theme === "blue" 
+                ? "bg-[#dceff8] border border-[#bcdbf0]" 
+                : "bg-[#e8e2d5] border border-[#ded5c5]"
+            }`}>
+              <Image
+                src="/logo-mark-a.png"
+                alt="Altheian Emblem"
+                width={28}
+                height={28}
+                className="object-contain"
+                priority
+              />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-serif font-extrabold text-xl tracking-tight text-stone-900">ALTHEIAN</span>
+                <Image
+                  src="/logo-navy.png"
+                  alt="ALTHEIAN"
+                  width={115}
+                  height={17}
+                  className="h-4 sm:h-[17px] w-auto object-contain"
+                  priority
+                />
               </div>
-              <p className="text-[11px] text-stone-500 font-medium tracking-wide">
+              <p className="text-[10px] sm:text-[11px] text-stone-500 font-medium tracking-wide">
                 {lang === "bn" ? "নিরপেক্ষ সংবাদ তুলনা ও বিশ্লেষণ" : "News Comparison & Framing Engine"}
               </p>
             </div>

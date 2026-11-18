@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { 
@@ -41,9 +42,14 @@ export default function AboutPage() {
 
         {/* Hero Section */}
         <section className="bg-[#ffffff] rounded-3xl border border-[#130f40]/15 p-8 sm:p-12 mb-10 shadow-xs">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 mb-4">
-            <ShieldCheck className="w-4 h-4 text-emerald-700" />
-            <span>{lang === "bn" ? "আলথিয়ানের মূল রূপরেখা ও দর্শন" : "The Altheian Mission & Blueprint"}</span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
+              <Image src="/logo-mark-a.png" alt="Emblem" width={16} height={16} className="object-contain" />
+              <span>{lang === "bn" ? "আলথিয়ানের মূল রূপরেখা ও দর্শন" : "The Altheian Mission & Blueprint"}</span>
+            </div>
+            <div className="hidden sm:block">
+              <Image src="/logo-badge.png" alt="Altheian Logo" width={140} height={55} className="h-8 w-auto object-contain rounded-lg shadow-2xs" />
+            </div>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-[#130f40] leading-tight mb-4">

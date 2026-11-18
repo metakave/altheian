@@ -1,11 +1,23 @@
 @import "tailwindcss";
 
-:root {
+:root, [data-theme="paper"] {
   --background: #f7f4ee; /* Warm light beige / tactile newsprint */
   --foreground: #1c1917; /* Deep warm stone */
   --card-bg: #ffffff;
   --card-border: #eae4d8;
-  --accent-emerald: #047857;
+  --accent-primary: #047857;
+  --header-bg: rgba(247, 244, 238, 0.92);
+  --footer-bg: #ece6da;
+}
+
+[data-theme="blue"] {
+  --background: #f0f7fc; /* Elegant soft ice blue matching logo badge */
+  --foreground: #0c2340; /* Deep nautical navy */
+  --card-bg: #ffffff;
+  --card-border: #cde0f0;
+  --accent-primary: #003060;
+  --header-bg: rgba(240, 247, 252, 0.94);
+  --footer-bg: #e2eff8;
 }
 
 body {
@@ -14,6 +26,7 @@ body {
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Custom editorial scrollbars */
@@ -22,15 +35,127 @@ body {
   height: 8px;
 }
 
-::-webkit-scrollbar-track {
+[data-theme="paper"] ::-webkit-scrollbar-track {
   background: #f7f4ee;
 }
-
-::-webkit-scrollbar-thumb {
+[data-theme="paper"] ::-webkit-scrollbar-thumb {
   background: #dcd4c6;
   border-radius: 4px;
 }
-
-::-webkit-scrollbar-thumb:hover {
+[data-theme="paper"] ::-webkit-scrollbar-thumb:hover {
   background: #c8bead;
+}
+
+[data-theme="blue"] ::-webkit-scrollbar-track {
+  background: #f0f7fc;
+}
+[data-theme="blue"] ::-webkit-scrollbar-thumb {
+  background: #bcd8ed;
+  border-radius: 4px;
+}
+[data-theme="blue"] ::-webkit-scrollbar-thumb:hover {
+  background: #9bc3e2;
+}
+
+/* =========================================================
+   BLUISH THEME ADAPTIVE SYSTEM
+   Matches with Altheian Logo (#003060, #0b82c6, #dceff8)
+   ========================================================= */
+
+[data-theme="blue"] .bg-\[\#f7f4ee\] {
+  background-color: #f0f7fc !important;
+}
+
+[data-theme="blue"] .bg-\[\#ece6da\] {
+  background-color: #e2eff8 !important;
+}
+
+[data-theme="blue"] .bg-\[\#ece6db\],
+[data-theme="blue"] .bg-\[\#ebe4d7\] {
+  background-color: #dceff8 !important;
+}
+
+[data-theme="blue"] .bg-\[\#fbf9f5\] {
+  background-color: #f7fbfe !important;
+}
+
+[data-theme="blue"] .bg-\[\#f2ece0\] {
+  background-color: #e3f0fa !important;
+}
+
+/* Borders */
+[data-theme="blue"] .border-\[\#ded5c5\],
+[data-theme="blue"] .border-\[\#eae4d8\],
+[data-theme="blue"] .border-\[\#e5dcce\],
+[data-theme="blue"] .border-\[\#eee8db\],
+[data-theme="blue"] .border-\[\#f0ece2\] {
+  border-color: #cde0f0 !important;
+}
+
+[data-theme="blue"] .border-\[\#130f40\]\/15,
+[data-theme="blue"] .border-\[\#130f40\]\/20 {
+  border-color: rgba(0, 48, 96, 0.15) !important;
+}
+
+/* Typography Colors */
+[data-theme="blue"] .text-stone-900,
+[data-theme="blue"] .text-\[\#130f40\] {
+  color: #002244 !important;
+}
+
+[data-theme="blue"] .text-stone-800 {
+  color: #003060 !important;
+}
+
+[data-theme="blue"] .text-stone-700 {
+  color: #1e3d59 !important;
+}
+
+[data-theme="blue"] .text-stone-600 {
+  color: #2b5073 !important;
+}
+
+[data-theme="blue"] .text-stone-500 {
+  color: #4a7194 !important;
+}
+
+[data-theme="blue"] .text-stone-400 {
+  color: #6a8ea8 !important;
+}
+
+/* Emerald Accents to Altheian Logo Blue Palette */
+[data-theme="blue"] .text-emerald-800,
+[data-theme="blue"] .text-emerald-900,
+[data-theme="blue"] .text-emerald-950 {
+  color: #003060 !important;
+}
+
+[data-theme="blue"] .text-emerald-700 {
+  color: #0b82c6 !important;
+}
+
+[data-theme="blue"] .hover\:text-emerald-800:hover,
+[data-theme="blue"] .hover\:text-emerald-900:hover,
+[data-theme="blue"] .hover\:text-emerald-950:hover {
+  color: #002244 !important;
+}
+
+[data-theme="blue"] .bg-emerald-800,
+[data-theme="blue"] .bg-emerald-900,
+[data-theme="blue"] .bg-emerald-950 {
+  background-color: #003060 !important;
+}
+
+[data-theme="blue"] .bg-emerald-50 {
+  background-color: #dceff8 !important;
+  color: #003060 !important;
+}
+
+[data-theme="blue"] .border-emerald-200 {
+  border-color: #bcdbf0 !important;
+}
+
+[data-theme="blue"] .border-emerald-700,
+[data-theme="blue"] .border-emerald-800 {
+  border-color: #003060 !important;
 }

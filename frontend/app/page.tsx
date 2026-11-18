@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { 
   fetchTopics, 
   TopicCard 
@@ -57,6 +58,17 @@ export default function HomePage() {
         
         {/* Hero Section */}
         <section className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+          <div className="flex justify-center mb-5">
+            <Image
+              src="/logo-badge.png"
+              alt="Altheian News Comparison Engine"
+              width={180}
+              height={65}
+              className="h-10 sm:h-12 w-auto object-contain rounded-2xl shadow-xs hover:scale-105 transition-transform"
+              priority
+            />
+          </div>
+
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ede6da] border border-[#ded5c5] text-stone-800 text-xs font-semibold mb-5 shadow-2xs">
             <Sparkles className="w-3.5 h-3.5 text-emerald-800" />
             <span>
