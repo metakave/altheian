@@ -41,13 +41,25 @@ export default function HomePage() {
     loadData();
   }, [selectedCategory]);
 
+  const seenHeadlines = new Set<string>();
   const filteredTopics = topics.filter((t) => {
     const q = searchQuery.toLowerCase();
-    return (
+    const matches = (
       t.neutral_headline_en.toLowerCase().includes(q) ||
       t.neutral_headline_bn.toLowerCase().includes(q) ||
       t.outlets.some((o) => o.toLowerCase().includes(q))
     );
+    if (!matches) return false;
+
+    // Strict deduplication: prevent any identical headline or topic from showing twice
+    const normKey = (t.neutral_headline_en || "").trim().toLowerCase();
+    if (normKey && seenHeadlines.has(normKey)) {
+      return false;
+    }
+    if (normKey) {
+      seenHeadlines.add(normKey);
+    }
+    return true;
   });
 
   return (
