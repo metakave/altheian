@@ -30,7 +30,7 @@ def compute_leaning(tendencies: Iterable[Optional[str]]) -> Dict[str, Any]:
             weights.append(SPECTRUM_WEIGHTS[key])
 
     if not weights:
-        return {"label": "center", "score": 0.0, "sample_size": 0}
+        return {"label": "center", "score": 0.0, "sample_size": 0, "blind_spot": None}
 
     score = round(sum(weights) / len(weights), 3)
     if score <= LEFT_THRESHOLD:
@@ -39,4 +39,15 @@ def compute_leaning(tendencies: Iterable[Optional[str]]) -> Dict[str, Any]:
         label = "right"
     else:
         label = "center"
-    return {"label": label, "score": score, "sample_size": len(weights)}
+
+    # Blind spot: at least two Left/Right-rated sources, all from one side.
+    left_n = sum(1 for w in weights if w < 0)
+    right_n = sum(1 for w in weights if w > 0)
+    blind_spot = None
+    if left_n + right_n >= 2:
+        if left_n == 0:
+            blind_spot = "left"   # no Left-leaning coverage
+        elif right_n == 0:
+            blind_spot = "right"  # no Right-leaning coverage
+
+    return {"label": label, "score": score, "sample_size": len(weights), "blind_spot": blind_spot}

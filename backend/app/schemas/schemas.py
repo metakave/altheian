@@ -118,6 +118,7 @@ class LeaningMeter(BaseModel):
     label: str  # left | center | right
     score: float  # -1 (left) .. +1 (right)
     sample_size: int = 0
+    blind_spot: Optional[str] = None  # "left" | "right" | None: side with no coverage
 
 class TopicBase(BaseModel):
     slug: str

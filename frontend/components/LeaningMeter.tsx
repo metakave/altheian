@@ -4,6 +4,7 @@ export interface Leaning {
   label: "left" | "center" | "right";
   score: number; // -1 (left) .. +1 (right)
   sample_size: number;
+  blind_spot?: "left" | "right" | null;
 }
 
 interface LeaningMeterProps {
@@ -56,6 +57,21 @@ export default function LeaningMeter({ leaning, lang }: LeaningMeterProps) {
           style={{ left: `${pos}%` }}
         />
       </div>
+
+      {leaning.blind_spot && (
+        <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-0.5 rounded-md border bg-amber-100 text-amber-950 border-amber-300">
+          <span aria-hidden="true">⚠</span>
+          <span>
+            {leaning.blind_spot === "left"
+              ? lang === "bn"
+                ? "ব্লাইন্ড স্পট: বাম-ঘেঁষা কোনো প্রতিবেদন নেই"
+                : "Blind spot: no Left-leaning coverage"
+              : lang === "bn"
+                ? "ব্লাইন্ড স্পট: ডান-ঘেঁষা কোনো প্রতিবেদন নেই"
+                : "Blind spot: no Right-leaning coverage"}
+          </span>
+        </div>
+      )}
 
       <div className="flex justify-between text-[10px] font-semibold text-stone-500 mt-1">
         <span>{lang === "bn" ? "বাম" : "Left"}</span>

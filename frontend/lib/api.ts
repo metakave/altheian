@@ -98,7 +98,7 @@ export interface Topic {
   slug: string;
   category: string;
   status: string;
-  leaning?: { label: "left" | "center" | "right"; score: number; sample_size: number } | null;
+  leaning?: { label: "left" | "center" | "right"; score: number; sample_size: number; blind_spot?: "left" | "right" | null } | null;
   neutral_headline_en: string;
   neutral_headline_bn: string;
   neutral_summary_en: string;
@@ -132,7 +132,7 @@ export interface TopicCard {
   source_count: number;
   discrepancy_count: number;
   outlets: string[];
-  leaning?: { label: "left" | "center" | "right"; score: number; sample_size: number } | null;
+  leaning?: { label: "left" | "center" | "right"; score: number; sample_size: number; blind_spot?: "left" | "right" | null } | null;
 }
 
 const API_BASE = typeof window !== "undefined"
