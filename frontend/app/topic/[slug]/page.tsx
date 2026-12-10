@@ -10,6 +10,7 @@ import DiscrepancyMatrix from "@/components/DiscrepancyMatrix";
 import SourceComparisonTable from "@/components/SourceComparisonTable";
 import TransparentSourceList from "@/components/TransparentSourceList";
 import BiasFramingMap from "@/components/BiasFramingMap";
+import LeaningMeter from "@/components/LeaningMeter";
 import MissingVoices from "@/components/MissingVoices";
 import PublicInterestQuestions from "@/components/PublicInterestQuestions";
 import CoverageGaps from "@/components/CoverageGaps";
@@ -125,6 +126,11 @@ export default function TopicDetailPage({ params }: { params: Promise<{ slug: st
               <Eye className="w-3.5 h-3.5 text-[#130f40]" />
               {topic.view_count} {lang === "bn" ? "পাঠক" : "reads"}
             </span>
+          </div>
+
+          {/* Political leaning meter */}
+          <div className="max-w-md">
+            <LeaningMeter leaning={topic.leaning} lang={lang} />
           </div>
 
           {/* Neutral Headline (Section 4.A) */}

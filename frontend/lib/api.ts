@@ -98,6 +98,7 @@ export interface Topic {
   slug: string;
   category: string;
   status: string;
+  leaning?: { label: "left" | "center" | "right"; score: number; sample_size: number } | null;
   neutral_headline_en: string;
   neutral_headline_bn: string;
   neutral_summary_en: string;
