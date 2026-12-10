@@ -11,6 +11,7 @@ from app.schemas.schemas import TopicResponse, TopicListCard
 from app.ingestion.gdelt_client import GDELTClient
 from app.ingestion.scraper import ArticleScraper
 from app.ai.gemini_analyzer import GeminiAnalyzer
+from app.ai.leaning import compute_leaning
 
 router = APIRouter()
 _ingestion_lock = asyncio.Lock()
@@ -52,6 +53,11 @@ async def list_topics(
         )
         art_res = await db.execute(art_query)
         outlets = [row[0] for row in art_res.fetchall()]
+
+        tend_res = await db.execute(
+            select(TopicArticle.tendency).where(TopicArticle.topic_id == t.id)
+        )
+        leaning = compute_leaning(row[0] for row in tend_res.fetchall())
         
         discrepancies = t.discrepancies if isinstance(t.discrepancies, list) else []
         
@@ -69,7 +75,8 @@ async def list_topics(
             published_at=t.published_at,
             source_count=len(outlets),
             discrepancy_count=len(discrepancies),
-            outlets=list(set(outlets))
+            outlets=list(set(outlets)),
+            leaning=leaning,
         ))
         if len(output) >= limit:
             break
@@ -161,6 +168,7 @@ async def get_topic_by_slug(slug: str, db: AsyncSession = Depends(get_db)):
         published_at=topic.published_at,
         created_at=topic.created_at,
         updated_at=topic.updated_at,
+        leaning=compute_leaning(a["tendency"] for a in articles_data),
         articles=articles_data
     )
 

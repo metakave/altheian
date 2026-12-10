@@ -10,6 +10,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LiveNewspaperRadar from "@/components/LiveNewspaperRadar";
+import LeaningMeter from "@/components/LeaningMeter";
 import { 
   ArrowRight, 
   Layers, 
@@ -244,6 +245,9 @@ export default function HomePage() {
                   <p className={`line-clamp-3 mb-5 leading-relaxed font-sans text-stone-700 ${lang === "bn" ? "text-[16px]" : "text-sm"}`}>
                     {lang === "bn" ? topic.neutral_summary_bn : topic.neutral_summary_en}
                   </p>
+
+                  {/* Political leaning meter */}
+                  <LeaningMeter leaning={topic.leaning} lang={lang} />
 
                   {/* Outlets involved badges */}
                   <div className="mb-4">

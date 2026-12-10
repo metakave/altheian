@@ -141,6 +141,11 @@ class TopicResponse(TopicBase):
     class Config:
         from_attributes = True
 
+class LeaningMeter(BaseModel):
+    label: str  # left | center | right
+    score: float  # -1 (left) .. +1 (right)
+    sample_size: int = 0
+
 class TopicListCard(TopicBase):
     id: int
     status: str
@@ -150,6 +155,7 @@ class TopicListCard(TopicBase):
     source_count: int = 0
     discrepancy_count: int = 0
     outlets: List[str] = []
+    leaning: Optional[LeaningMeter] = None
 
     class Config:
         from_attributes = True

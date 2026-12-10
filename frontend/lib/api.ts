@@ -131,6 +131,7 @@ export interface TopicCard {
   source_count: number;
   discrepancy_count: number;
   outlets: string[];
+  leaning?: { label: "left" | "center" | "right"; score: number; sample_size: number } | null;
 }
 
 const API_BASE = typeof window !== "undefined"
