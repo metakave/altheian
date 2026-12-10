@@ -114,6 +114,11 @@ class TimelineItem(BaseModel):
     tone: Optional[str] = None
 
 # Topic Schemas
+class LeaningMeter(BaseModel):
+    label: str  # left | center | right
+    score: float  # -1 (left) .. +1 (right)
+    sample_size: int = 0
+
 class TopicBase(BaseModel):
     slug: str
     category: str = "politics"
@@ -137,14 +142,10 @@ class TopicResponse(TopicBase):
     created_at: datetime
     updated_at: datetime
     articles: List[TopicArticleResponse] = []
+    leaning: Optional[LeaningMeter] = None
 
     class Config:
         from_attributes = True
-
-class LeaningMeter(BaseModel):
-    label: str  # left | center | right
-    score: float  # -1 (left) .. +1 (right)
-    sample_size: int = 0
 
 class TopicListCard(TopicBase):
     id: int
