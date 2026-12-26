@@ -154,12 +154,12 @@ export default function HomePage() {
                 {lang === "bn" ? (
                   <>
                     দলীয় প্রভাবমুক্ত{" "}
-                    <span className="text-emerald-800">সংবাদ তুলনা</span> ও তথ্য যাচাই
+                    <span className="text-[#0b82c6]">সংবাদ তুলনা</span> ও তথ্য যাচাই
                   </>
                 ) : (
                   <>
                     See every angle of{" "}
-                    <span className="text-emerald-800">Bangladesh news</span>
+                    <span className="text-[#0b82c6]">Bangladesh news</span>
                   </>
                 )}
               </h1>
