@@ -52,20 +52,20 @@ export const AXIS_META: Record<
   left: {
     en: "Lean Left",
     bn: "বাম-ঘেঁষা",
-    pillClass: "bg-[#0b82c6] text-white border-[#096da6]",
-    barColor: "bg-[#e05d3a]",
+    pillClass: "bg-[#003060] text-white border-[#002244]",
+    barColor: "bg-[#003060]",
   },
   center: {
     en: "Center",
     bn: "মধ্যপন্থী",
-    pillClass: "bg-[#0b82c6] text-white border-[#096da6]",
-    barColor: "bg-[#52606d]",
+    pillClass: "bg-[#fef08a] text-black border-[#eab308]",
+    barColor: "bg-[#fef08a]",
   },
   right: {
     en: "Lean Right",
     bn: "ডান-ঘেঁষা",
-    pillClass: "bg-[#0b82c6] text-white border-[#096da6]",
-    barColor: "bg-[#0b82c6]",
+    pillClass: "bg-[#bae6fd] text-[#002040] border-[#7dd3fc]",
+    barColor: "bg-[#bae6fd]",
   },
   untracked: {
     en: "Untracked",

@@ -59,16 +59,16 @@ export default function LeaningBar({
           aria-label={`Coverage leaning: ${activeLabel.en}`}
         >
           <div
-            className="h-full bg-[#e05d3a] transition-all"
-            style={{ width: `${seg.left}%`, opacity: seg.hasData ? 1 : 0.35 }}
+            className="h-full bg-[#003060] transition-all"
+            style={{ width: `${seg.left}%`, opacity: seg.hasData ? 1 : 0.45 }}
           />
           <div
-            className="h-full bg-[#94a3b8] transition-all"
-            style={{ width: `${seg.center}%`, opacity: seg.hasData ? 1 : 0.35 }}
+            className="h-full bg-[#fef08a] transition-all"
+            style={{ width: `${seg.center}%`, opacity: seg.hasData ? 1 : 0.6 }}
           />
           <div
-            className="h-full bg-[#0b82c6] transition-all"
-            style={{ width: `${seg.right}%`, opacity: seg.hasData ? 1 : 0.35 }}
+            className="h-full bg-[#bae6fd] transition-all"
+            style={{ width: `${seg.right}%`, opacity: seg.hasData ? 1 : 0.6 }}
           />
         </div>
         <span className="font-medium leading-tight">
@@ -102,24 +102,24 @@ export default function LeaningBar({
   return (
     <div className="w-full" aria-label={`Coverage leaning distribution: ${activeLabel.en}`}>
       <div
-        className={`flex ${barHeight} w-full overflow-hidden rounded-[4px] gap-[1.5px] bg-white/80 font-bold text-white ${textSize} leading-none`}
+        className={`flex ${barHeight} w-full overflow-hidden rounded-[4px] gap-[1.5px] bg-white/80 font-bold ${textSize} leading-none`}
       >
         <div
-          className={`flex items-center justify-center px-1 truncate ${seg.hasData ? "bg-[#e05d3a]" : "bg-[#f1b6a6] text-stone-900"}`}
+          className="flex items-center justify-center px-1 truncate bg-[#003060] text-white"
           style={{ width: `${seg.left}%` }}
           title={`${lang === "bn" ? LABELS.left.bn : LABELS.left.en}: ${formatNumber(seg.left, lang)}%`}
         >
           {seg.left >= 18 ? `${lang === "bn" ? "বাম" : "L"}${seg.hasData ? ` ${formatNumber(seg.left, lang)}%` : ""}` : ""}
         </div>
         <div
-          className={`flex items-center justify-center px-1 truncate ${seg.hasData ? "bg-[#52606d]" : "bg-[#cbd5e1] text-stone-900"}`}
+          className="flex items-center justify-center px-1 truncate bg-[#fef08a] text-black"
           style={{ width: `${seg.center}%` }}
           title={`${lang === "bn" ? LABELS.center.bn : LABELS.center.en}: ${formatNumber(seg.center, lang)}%`}
         >
           {seg.center >= 18 ? `${lang === "bn" ? "মধ্য" : "C"}${seg.hasData ? ` ${formatNumber(seg.center, lang)}%` : ""}` : ""}
         </div>
         <div
-          className={`flex items-center justify-center px-1 truncate ${seg.hasData ? "bg-[#0b82c6]" : "bg-[#9fd0ec] text-stone-900"}`}
+          className="flex items-center justify-center px-1 truncate bg-[#bae6fd] text-[#002040]"
           style={{ width: `${seg.right}%` }}
           title={`${lang === "bn" ? LABELS.right.bn : LABELS.right.en}: ${formatNumber(seg.right, lang)}%`}
         >
