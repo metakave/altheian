@@ -110,7 +110,7 @@ export default function SourceComparisonTable({ articles, lang }: SourceComparis
                   </div>
 
                   <div className="flex flex-wrap sm:flex-col items-center sm:items-end gap-1.5 sm:gap-1 shrink-0">
-                    <span className={`text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full ${tendencyBadge.bg} inline-flex items-center gap-1 border whitespace-nowrap`}>
+                    <span className="text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#0b82c6] text-white border-[#096da6] inline-flex items-center gap-1 border whitespace-nowrap">
                       <Compass className="w-3 h-3 shrink-0" />
                       {tendencyBadge.label}
                     </span>
@@ -176,11 +176,7 @@ export default function SourceComparisonTable({ articles, lang }: SourceComparis
 
                 {/* Sourcing Transparency Indicators: Official reliance & Independent Voices (Section 4.D) */}
                 <div className="flex flex-wrap gap-2 mb-3">
-                  <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg border ${
-                    item.relied_on_official_statements 
-                      ? "bg-blue-100 text-blue-900 border-blue-300" 
-                      : "bg-emerald-100 text-emerald-900 border-emerald-300"
-                  }`}>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg border bg-[#0b82c6] text-white border-[#096da6]">
                     {item.relied_on_official_statements ? (
                       <>
                         <FileText className="w-3 h-3" />
@@ -195,8 +191,8 @@ export default function SourceComparisonTable({ articles, lang }: SourceComparis
                   </span>
 
                   {item.included_independent_voices && item.included_independent_voices.length > 0 && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-700" />
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#0b82c6] text-white border border-[#096da6]">
+                      <CheckCircle2 className="w-3 h-3 text-white" />
                       <span>
                         {item.included_independent_voices.includes("none") 
                           ? (lang === "bn" ? "স্বাধীন কণ্ঠস্বর নেই" : "No independent voices")
@@ -214,7 +210,7 @@ export default function SourceComparisonTable({ articles, lang }: SourceComparis
                     </span>
                     <div className="flex flex-wrap gap-1">
                       {item.quoted_entities.map((ent, eIdx) => (
-                        <span key={eIdx} className="bg-white px-2 py-0.5 rounded border border-[#130f40]/15 text-[11px] font-medium">
+                        <span key={eIdx} className="bg-[#0b82c6] text-white px-2 py-0.5 rounded border border-[#096da6] text-[11px] font-medium">
                           {ent}
                         </span>
                       ))}
@@ -259,7 +255,7 @@ export default function SourceComparisonTable({ articles, lang }: SourceComparis
 
               {/* Footer: Tone Badge & Original Article Link */}
               <div className="mt-4 pt-3 border-t border-[#130f40]/15 flex items-center justify-between">
-                <span className={`text-[11px] font-bold px-2 py-0.5 rounded capitalize border ${toneStyle}`}>
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded capitalize border bg-[#0b82c6] text-white border-[#096da6]">
                   Tone: {item.tone}
                 </span>
 

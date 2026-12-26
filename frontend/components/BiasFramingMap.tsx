@@ -108,7 +108,7 @@ export default function BiasFramingMap({ articles, lang }: BiasFramingMapProps) 
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${item.badgeColor}`}>
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full border bg-[#0b82c6] text-white border-[#096da6]">
                   {item.label}
                 </span>
                 <span className="text-xs font-mono font-bold text-[#130f40]">
@@ -121,7 +121,7 @@ export default function BiasFramingMap({ articles, lang }: BiasFramingMapProps) 
             </div>
             <div className="flex flex-wrap gap-1 mt-2 pt-2 border-t border-[#130f40]/10">
               {item.outlets.map((name, oIdx) => (
-                <span key={oIdx} className="text-[11px] font-semibold text-[#130f40] bg-white px-2 py-0.5 rounded border border-[#130f40]/10">
+                <span key={oIdx} className="text-[11px] font-semibold text-white bg-[#0b82c6] px-2 py-0.5 rounded border border-[#096da6]">
                   {name}
                 </span>
               ))}

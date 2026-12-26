@@ -99,10 +99,10 @@ export default function LiveNewspaperRadar({ lang }: LiveNewspaperRadarProps) {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
             </span>
-            <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded border border-emerald-200">
+            <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-white bg-[#0b82c6] px-2 py-0.5 rounded border border-[#096da6]">
               {lang === "bn" ? "সরাসরি এক্সএমএল লাইভ স্ট্রিম" : "Live Direct XML Stream"}
             </span>
-            <span className="text-[11px] font-sans font-semibold text-stone-700 bg-stone-100 px-2 py-0.5 rounded border border-stone-200">
+            <span className="text-[11px] font-sans font-semibold text-white bg-[#0b82c6] px-2 py-0.5 rounded border border-[#096da6]">
               {lang === "bn" ? "সংবাদ সংক্ষেপ যুক্ত" : "With News Briefs"}
             </span>
           </div>
@@ -175,13 +175,13 @@ export default function LiveNewspaperRadar({ lang }: LiveNewspaperRadarProps) {
                   <div className="flex flex-wrap items-center justify-between gap-1.5 mb-3 pb-2 border-b border-[#ede4d4]">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse shrink-0"></span>
-                      <span className="font-serif font-bold text-xs text-stone-900 bg-white/70 px-2 py-0.5 rounded border border-[#ded5c5] whitespace-nowrap">
+                      <span className="font-serif font-bold text-xs text-white bg-[#0b82c6] px-2 py-0.5 rounded border border-[#096da6] whitespace-nowrap">
                         {lang === "bn" ? OUTLET_BN[art.source] || art.source : art.source}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[10px] font-bold tracking-wider uppercase text-emerald-900 bg-emerald-100/70 px-1.5 py-0.5 rounded border border-emerald-200 whitespace-nowrap">
+                      <span className="text-[10px] font-bold tracking-wider uppercase text-white bg-[#0b82c6] px-1.5 py-0.5 rounded border border-[#096da6] whitespace-nowrap">
                         {lang === "bn" ? "সংবাদ সংক্ষেপ" : "Brief"}
                       </span>
                       {art.pub_date && (
@@ -199,7 +199,7 @@ export default function LiveNewspaperRadar({ lang }: LiveNewspaperRadarProps) {
                       {lang === "bn" && art.title_bn ? art.title_bn : art.title}
                     </a>
                     {lang === "bn" && !hasBengali && !art.title_bn && (
-                      <span className="ml-2 inline-block align-middle text-[10px] font-sans font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                      <span className="ml-2 inline-block align-middle text-[10px] font-sans font-semibold px-1.5 py-0.5 rounded bg-[#0b82c6] text-white border border-[#096da6]">
                         ইংরেজি উৎস
                       </span>
                     )}

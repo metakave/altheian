@@ -152,7 +152,7 @@ export default function TransparentSourceList({ articles, lang }: TransparentSou
                     <span className="font-serif font-bold text-xs text-stone-900 truncate">
                       {displayOutlet}
                     </span>
-                    <span className="text-[10.5px] px-1.5 py-0.5 rounded bg-white text-stone-600 border border-[#ded5c5] font-medium">
+                    <span className="text-[10.5px] px-1.5 py-0.5 rounded bg-[#0b82c6] text-white border border-[#096da6] font-medium">
                       {getArticleTypeLabel(art?.article_type)}
                     </span>
                   </div>

@@ -52,13 +52,13 @@ export const AXIS_META: Record<
   left: {
     en: "Lean Left",
     bn: "বাম-ঘেঁষা",
-    pillClass: "bg-[#e05d3a] text-white border-[#c94e2e]",
+    pillClass: "bg-[#0b82c6] text-white border-[#096da6]",
     barColor: "bg-[#e05d3a]",
   },
   center: {
     en: "Center",
     bn: "মধ্যপন্থী",
-    pillClass: "bg-slate-200 text-slate-800 border-slate-300",
+    pillClass: "bg-[#0b82c6] text-white border-[#096da6]",
     barColor: "bg-[#52606d]",
   },
   right: {
@@ -70,7 +70,7 @@ export const AXIS_META: Record<
   untracked: {
     en: "Untracked",
     bn: "অশ্রেণিভুক্ত",
-    pillClass: "bg-stone-100 text-stone-700 border-stone-300",
+    pillClass: "bg-[#0b82c6] text-white border-[#096da6]",
     barColor: "bg-stone-400",
   },
 };

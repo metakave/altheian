@@ -23,7 +23,7 @@ export default function DiscrepancyMatrix({ discrepancies, lang }: DiscrepancyMa
             <h3 className="text-[19px] sm:text-[21px] font-serif font-bold text-[#130f40] leading-snug">
               {lang === "bn" ? "সংবাদ মাধ্যমের তথ্যে অসঙ্গতি ও বিরোধ" : "Discrepancy Detection"}
             </h3>
-            <span className="self-start sm:self-auto whitespace-nowrap text-[13px] sm:text-[14px] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 font-bold border border-amber-300">
+            <span className="self-start sm:self-auto whitespace-nowrap text-[13px] sm:text-[14px] px-2.5 py-0.5 rounded-full bg-[#0b82c6] text-white font-bold border border-[#096da6]">
               {formatNumber(discrepancies.length, lang)} {lang === "bn" ? "টি চিহ্নিত অমিল" : "Divergences Flagged"}
             </span>
           </div>
@@ -46,8 +46,8 @@ export default function DiscrepancyMatrix({ discrepancies, lang }: DiscrepancyMa
               </h4>
 
               {disc.is_unresolved !== false && (
-                <span className="inline-flex items-center gap-1 text-[13px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300">
-                  <HelpCircle className="w-3.5 h-3.5 text-amber-800" />
+                <span className="inline-flex items-center gap-1 text-[13px] font-bold px-2.5 py-0.5 rounded-full bg-[#0b82c6] text-white border border-[#096da6]">
+                  <HelpCircle className="w-3.5 h-3.5 text-white" />
                   {lang === "bn" ? "অমীমাংসিত অসঙ্গতি" : "Unresolved Contradiction"}
                 </span>
               )}
@@ -69,7 +69,7 @@ export default function DiscrepancyMatrix({ discrepancies, lang }: DiscrepancyMa
                   className="bg-[#ffffff] rounded-lg p-3.5 border border-[#130f40]/20 shadow-xs flex flex-col justify-between"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
-                    <span className="font-bold text-[14.5px] px-2 py-0.5 rounded bg-[#f2ece0] text-[#130f40] border border-[#130f40]/20">
+                    <span className="font-bold text-[14.5px] px-2 py-0.5 rounded bg-[#0b82c6] text-white border border-[#096da6]">
                       {localizeOutletName(claim.outlet, lang)}
                     </span>
                     <span className="text-[12.5px] uppercase font-bold text-[#130f40]/70 whitespace-nowrap">

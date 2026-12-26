@@ -143,7 +143,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left: Crisp Value Proposition */}
             <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 self-start px-2.5 py-1 rounded bg-[#ede6da] border border-[#ded5c5] text-stone-800 text-[11px] font-bold uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-2 self-start px-2.5 py-1 rounded bg-[#0b82c6] border border-[#096da6] text-white text-[11px] font-bold uppercase tracking-wider mb-3">
                 <span>
                   {lang === "bn"
                     ? "দলীয় প্রচার নয় • বস্তুনিষ্ঠ তুলনা"
@@ -199,7 +199,7 @@ export default function HomePage() {
                       <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
                         {lang === "bn" ? "শীর্ষ তুলনামূলক চিত্র" : "Multi-Source Snapshot"}
                       </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-200">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#0b82c6] text-white border border-[#096da6]">
                         {getCategoryLabel(leadTopic.category)}
                       </span>
                     </div>
@@ -424,8 +424,8 @@ export default function HomePage() {
                       </div>
 
                       {leadTopic.discrepancy_count > 0 && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-900 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded">
-                          <AlertTriangle className="w-3 h-3 text-amber-700" />
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white bg-[#0b82c6] border border-[#096da6] px-2 py-0.5 rounded">
+                          <AlertTriangle className="w-3 h-3 text-white" />
                           {formatNumber(leadTopic.discrepancy_count, lang)}{" "}
                           {lang === "bn" ? "টি অসঙ্গতি" : "Discrepancies"}
                         </span>
@@ -472,7 +472,7 @@ export default function HomePage() {
                         {leadTopic.outlets?.map((outlet, oIdx) => (
                           <span
                             key={oIdx}
-                            className="text-[11px] px-2 py-0.5 rounded bg-[#f2ece0] text-stone-800 border border-[#e5dcce] font-medium"
+                            className="text-[11px] px-2 py-0.5 rounded bg-[#0b82c6] text-white border border-[#096da6] font-medium"
                           >
                             {localizeOutletName(outlet, lang)}
                           </span>
@@ -516,8 +516,8 @@ export default function HomePage() {
                         </div>
 
                         {topic.discrepancy_count > 0 && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-900 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded">
-                            <AlertTriangle className="w-2.5 h-2.5 text-amber-700" />
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white bg-[#0b82c6] border border-[#096da6] px-2 py-0.5 rounded">
+                            <AlertTriangle className="w-2.5 h-2.5 text-white" />
                             {formatNumber(topic.discrepancy_count, lang)}{" "}
                             {lang === "bn" ? "টি অসঙ্গতি" : "Discrepancies"}
                           </span>
@@ -576,7 +576,7 @@ export default function HomePage() {
                           {topic.outlets.slice(0, 5).map((outlet, oIdx) => (
                             <span
                               key={oIdx}
-                              className="text-[10.5px] px-2 py-0.5 rounded bg-[#f2ece0] text-stone-700 border border-[#e5dcce] font-medium"
+                              className="text-[10.5px] px-2 py-0.5 rounded bg-[#0b82c6] text-white border border-[#096da6] font-medium"
                             >
                               {localizeOutletName(outlet, lang)}
                             </span>
@@ -629,7 +629,7 @@ export default function HomePage() {
                           <div className="rounded-md bg-[#ffffff] p-3.5">
                             <div className="flex flex-wrap items-center gap-1.5 mb-2">
                               <span
-                                className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white ${frameClass}`}
+                                className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white bg-[#0b82c6] border border-[#096da6]"
                               >
                                 {bs
                                   ? lang === "bn"
@@ -641,7 +641,7 @@ export default function HomePage() {
                                     ? "অসঙ্গতি স্পটলাইট"
                                     : "Key Discrepancy"}
                               </span>
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#fbf9f5] text-stone-700 border border-[#ded5c5]">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#0b82c6] text-white border border-[#096da6]">
                                 {formatNumber(topic.source_count || topic.outlets?.length || 0, lang)}{" "}
                                 {lang === "bn" ? "টি উৎস" : "Sources"}
                               </span>

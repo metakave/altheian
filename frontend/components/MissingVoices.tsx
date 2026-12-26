@@ -67,7 +67,7 @@ export default function MissingVoices({ missingVoices, lang }: MissingVoicesProp
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${meta.style}`}>
+                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-[#0b82c6] text-white border-[#096da6]">
                     {meta.label}
                   </span>
                   <AlertCircle className="w-3.5 h-3.5 text-rose-600" />

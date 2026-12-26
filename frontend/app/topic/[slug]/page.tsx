@@ -472,7 +472,7 @@ export default function TopicDetailPage({ params }: { params: Promise<{ slug: st
                           {list.map((outlet, i) => (
                             <span
                               key={`${axis}-${i}`}
-                              className="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-[#ded5c5] text-stone-800"
+                              className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#0b82c6] border border-[#096da6] text-white"
                             >
                               {localizeOutletName(outlet, lang)}
                             </span>

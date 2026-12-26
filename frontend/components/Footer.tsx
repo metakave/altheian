@@ -29,7 +29,7 @@ export default function Footer({ lang = "bn" }: FooterProps) {
                 <span className="font-serif font-bold text-sm text-stone-900">
                   {lang === "bn" ? "রঙের থিম নির্বাচন করুন" : "Color Palette Switcher"}
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#ded5c5] text-stone-700 uppercase tracking-wide">
+                <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#0b82c6] text-white border border-[#096da6] uppercase tracking-wide">
                   {theme === "blue"
                     ? lang === "bn"
                       ? "আলথিয়ান ব্লু"
