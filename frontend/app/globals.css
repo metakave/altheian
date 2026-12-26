@@ -85,9 +85,12 @@ body {
   box-shadow: 0 2px 8px -2px rgba(0, 48, 96, 0.05);
 }
 
-/* 4. Secondary Card Sections & Sub-containers (formerly beige #fbf9f5) */
-[data-theme="blue"] .bg-\[\#fbf9f5\] {
-  background-color: #f6fafe !important;
+/* 4. Secondary Card Sections & Sub-containers (formerly beige #fbf9f5, #faf6ee, #f5efe3) */
+[data-theme="blue"] .bg-\[\#fbf9f5\],
+[data-theme="blue"] .bg-\[\#fbf9f5\]\/40,
+[data-theme="blue"] .bg-\[\#faf6ee\],
+[data-theme="blue"] .bg-\[\#f5efe3\]\/50 {
+  background-color: #f4f8fc !important;
 }
 
 /* 5. Pill Badges & Secondary Buttons (formerly beige #ece6db, #ebe4d7, #ede6da, #e8e2d5) */
@@ -119,6 +122,7 @@ body {
 [data-theme="blue"] .border-\[\#eae4d8\],
 [data-theme="blue"] .border-\[\#e5dcce\],
 [data-theme="blue"] .border-\[\#eee8db\],
+[data-theme="blue"] .border-\[\#ede4d4\],
 [data-theme="blue"] .border-\[\#f0ece2\],
 [data-theme="blue"] .border-\[\#d8cfbf\],
 [data-theme="blue"] .border-\[\#cdc3b2\] {

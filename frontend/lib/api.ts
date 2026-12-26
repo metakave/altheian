@@ -228,20 +228,24 @@ export function getFallbackFeeds(): Record<string, any[]> {
         slug: "the-daily-star",
         domain: "thedailystar.net",
         title: "'Not a movement to oust govt': Porwar says ahead of long march",
+        title_bn: "‘সরকার পতনের আন্দোলন নয়’: লংমার্চের আগে পরওয়ার",
         url: "https://www.thedailystar.net/news/politics/news/not-movement-oust-govt-porwar-says-ahead-long-march-4264816",
         pub_date: new Date().toISOString(),
         snippet: "Says tomorrow’s programme will be peaceful and disciplined. Returning after months of treatment abroad, the lawmaker called for national dialogue and democratic reconciliation.",
-        brief: "Says tomorrow’s programme will be peaceful and disciplined. Returning after months of treatment abroad, the lawmaker called for national dialogue and democratic reconciliation."
+        brief: "Says tomorrow’s programme will be peaceful and disciplined. Returning after months of treatment abroad, the lawmaker called for national dialogue and democratic reconciliation.",
+        brief_bn: "আগামীকালের কর্মসূচি শান্তিপূর্ণ ও সুশৃঙ্খল হবে বলে জানিয়েছেন তিনি। বিদেশে চিকিৎসা শেষে ফিরে এসে জাতীয় সংলাপ ও গণতান্ত্রিক সমঝোতার আহ্বান জানানো হয়েছে।"
       },
       {
         source: "The Daily Star",
         slug: "the-daily-star",
         domain: "thedailystar.net",
         title: "‘I have returned to the people’: Mirza Abbas's emotional return to parliament",
+        title_bn: "‘জনগণের কাছে ফিরে এসেছি’: সংসদে মির্জা আব্বাসের আবেগঘন প্রত্যাবর্তন",
         url: "https://www.thedailystar.net/news/politics/news/i-have-returned-the-people-mirza-abbass-emotional-return-parliament-4264071",
         pub_date: new Date(Date.now() - 3600000).toISOString(),
         snippet: "Returning after months of medical treatment abroad, the BNP lawmaker sought prayers for strength to serve his constituency and emphasized transparent legislative oversight.",
-        brief: "Returning after months of medical treatment abroad, the BNP lawmaker sought prayers for strength to serve his constituency and emphasized transparent legislative oversight."
+        brief: "Returning after months of medical treatment abroad, the BNP lawmaker sought prayers for strength to serve his constituency and emphasized transparent legislative oversight.",
+        brief_bn: "কয়েক মাস বিদেশে চিকিৎসা শেষে ফিরে এসে নির্বাচনী এলাকার জনগণের সেবায় সবার দোয়া চেয়েছেন এবং স্বচ্ছ সংসদীয় তদারকির ওপর জোর দিয়েছেন।"
       }
     ],
     "Prothom Alo": [
@@ -272,20 +276,24 @@ export function getFallbackFeeds(): Record<string, any[]> {
         slug: "dhaka-tribune",
         domain: "dhakatribune.com",
         title: "One killed, over 50 injured in Brahmanbaria clash",
+        title_bn: "ব্রাহ্মণবাড়িয়ায় সংঘর্ষে নিহত ১, আহত ৫০ জনের বেশি",
         url: "https://www.dhakatribune.com/bangladesh/crime/419112/one-killed-over-50-injured-in-brahmanbaria-clash",
         pub_date: new Date().toISOString(),
         snippet: "A man was killed and more than 50 others were injured in a violent clash between two local groups over a pond land dispute in Nasirnagar upazila of Brahmanbaria on Friday. Police rushed to the spot to bring the situation under control.",
-        brief: "A man was killed and more than 50 others were injured in a violent clash between two local groups over a pond land dispute in Nasirnagar upazila of Brahmanbaria on Friday. Police rushed to the spot to bring the situation under control."
+        brief: "A man was killed and more than 50 others were injured in a violent clash between two local groups over a pond land dispute in Nasirnagar upazila of Brahmanbaria on Friday. Police rushed to the spot to bring the situation under control.",
+        brief_bn: "ব্রাহ্মণবাড়িয়ার নাসিরনগরে পুকুরের জমি সংক্রান্ত বিরোধে দুই পক্ষের সংঘর্ষে একজন নিহত ও অর্ধশতাধিক আহত হয়েছেন। পরিস্থিতি নিয়ন্ত্রণে পুলিশ ঘটনাস্থলে পৌঁছেছে।"
       },
       {
         source: "Dhaka Tribune",
         slug: "dhaka-tribune",
         domain: "dhakatribune.com",
         title: "Journalists in Sylhet boycott State Minister over alleged harassment",
+        title_bn: "হয়রানির অভিযোগে সিলেটে প্রতিমন্ত্রীকে বয়কট সাংবাদিকদের",
         url: "https://www.dhakatribune.com/bangladesh/419111/journalists-in-sylhet-boycott-state-minister",
         pub_date: new Date(Date.now() - 5400000).toISOString(),
         snippet: "Television journalists in Sylhet decided to boycott coverage of State Minister Humaiun Kobir after media workers faced harassment during a public shrine visit.",
-        brief: "Television journalists in Sylhet decided to boycott coverage of State Minister Humaiun Kobir after media workers faced harassment during a public shrine visit."
+        brief: "Television journalists in Sylhet decided to boycott coverage of State Minister Humaiun Kobir after media workers faced harassment during a public shrine visit.",
+        brief_bn: "মাজার পরিদর্শনের সময় গণমাধ্যমকর্মীদের হয়রানির অভিযোগে সিলেটের টেলিভিশন সাংবাদিকরা প্রতিমন্ত্রী হুমায়ুন কবিরের কর্মসূচি বর্জনের সিদ্ধান্ত নিয়েছেন।"
       }
     ],
     "Bangla Tribune": [

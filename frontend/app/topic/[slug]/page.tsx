@@ -29,7 +29,7 @@ import {
 export default function TopicDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = use(params);
   const [topic, setTopic] = useState<Topic | null>(null);
-  const [lang, setLang] = useState<"en" | "bn" | "bilingual">("bilingual");
+  const [lang, setLang] = useState<"en" | "bn" | "bilingual">("bn");
   const [viewMode, setViewMode] = useState<"reader" | "deep">("deep");
   const [loading, setLoading] = useState(true);
 

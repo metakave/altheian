@@ -200,7 +200,7 @@ const FAQS: FAQItem[] = [
 ];
 
 export default function FAQPage() {
-  const [lang, setLang] = useState<"en" | "bn" | "bilingual">("bilingual");
+  const [lang, setLang] = useState<"en" | "bn" | "bilingual">("bn");
   const [openIds, setOpenIds] = useState<number[]>([1, 6, 7, 11, 20]); // Default open a few high-value questions
   const [selectedCategory, setSelectedCategory] = useState<"all" | "operations" | "difference" | "neutrality" | "civic_aeo">("all");
   const [searchQuery, setSearchQuery] = useState("");

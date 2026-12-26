@@ -70,7 +70,7 @@ export default function LiveNewspaperRadar({ lang }: LiveNewspaperRadarProps) {
   const sourcesList = feeds ? ["all", ...Object.keys(feeds)] : ["all"];
 
   return (
-    <section className="mb-14 bg-[#ffffff] rounded-3xl border border-[#e5dcce] p-6 sm:p-8 shadow-xs">
+    <section className="mb-10 bg-[#ffffff] rounded-lg border border-[#e5dcce] p-5 sm:p-6">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[#ded5c5]">
@@ -121,8 +121,8 @@ export default function LiveNewspaperRadar({ lang }: LiveNewspaperRadarProps) {
             }`}
           >
             {src === "all" 
-              ? (lang === "bn" ? "সবগুলো (All Outlets)" : "All Outlets") 
-              : (lang === "bn" && OUTLET_BN[src] ? `${OUTLET_BN[src]} (${src})` : src)}
+              ? (lang === "bn" ? "সব সংবাদমাধ্যম" : "All Outlets") 
+              : (lang === "bn" ? OUTLET_BN[src] || src : src)}
           </button>
         ))}
       </div>
@@ -149,7 +149,7 @@ export default function LiveNewspaperRadar({ lang }: LiveNewspaperRadarProps) {
             return (
               <div
                 key={idx}
-                className="bg-[#faf6ee] rounded-2xl p-5 border border-[#ded5c5] flex flex-col justify-between hover:border-[#cbbfac] hover:shadow-xs transition-all group"
+                className="bg-[#faf6ee] rounded-lg p-4 border border-[#ded5c5] flex flex-col justify-between hover:border-[#cbbfac] transition-all group"
               >
                 <div>
                   {/* Outlet & Timestamp Meta Row */}
@@ -177,14 +177,19 @@ export default function LiveNewspaperRadar({ lang }: LiveNewspaperRadarProps) {
                   {/* Headline */}
                   <h4 className={`font-serif font-bold ${hasBengali ? "text-[16.5px] leading-snug" : "text-sm sm:text-[15.5px] leading-snug"} text-stone-900 group-hover:text-emerald-900 transition-colors mb-2.5`}>
                     <a href={art.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                      {art.title}
+                      {lang === "bn" && art.title_bn ? art.title_bn : art.title}
                     </a>
+                    {lang === "bn" && !hasBengali && !art.title_bn && (
+                      <span className="ml-2 inline-block align-middle text-[10px] font-sans font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                        ইংরেজি উৎস
+                      </span>
+                    )}
                   </h4>
 
                   {/* News Brief (DhakaPapers style summary) */}
                   <div className="pl-3.5 border-l-2 border-emerald-700/40 my-3 bg-[#f5efe3]/50 py-1.5 pr-2 rounded-r-lg">
-                    <p className={`${hasBengali ? "text-[15px] leading-relaxed" : "text-[13.5px] leading-relaxed"} text-[#130f40] font-sans`}>
-                      {briefContent}
+                    <p className={`${hasBengali || (lang === "bn" && art.brief_bn) ? "text-[15px] leading-relaxed" : "text-[13.5px] leading-relaxed"} text-[#130f40] font-sans`}>
+                      {lang === "bn" && art.brief_bn ? art.brief_bn : briefContent}
                     </p>
                   </div>
                 </div>
@@ -193,7 +198,7 @@ export default function LiveNewspaperRadar({ lang }: LiveNewspaperRadarProps) {
                 <div className="pt-3 mt-3 border-t border-[#ede4d4] flex items-center justify-between">
                   <span className="text-[11px] font-mono font-medium text-stone-600 flex items-center gap-1">
                     <Rss className="w-3 h-3 text-emerald-700" />
-                    {art.domain || art.source}
+                    {lang === "bn" ? (OUTLET_BN[art.source] || art.source) : (art.domain || art.source)}
                   </span>
                   <a
                     href={art.url}

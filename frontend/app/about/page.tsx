@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 
 export default function AboutPage() {
-  const [lang, setLang] = useState<"en" | "bn" | "bilingual">("bilingual");
+  const [lang, setLang] = useState<"en" | "bn" | "bilingual">("bn");
 
   return (
     <div className="min-h-screen bg-[#f7f4ee] text-[#130f40] flex flex-col font-sans transition-colors">

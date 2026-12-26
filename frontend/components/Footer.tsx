@@ -9,7 +9,7 @@ interface FooterProps {
   lang?: "en" | "bn" | "bilingual";
 }
 
-export default function Footer({ lang = "bilingual" }: FooterProps) {
+export default function Footer({ lang = "bn" }: FooterProps) {
   const { theme, setTheme } = useTheme();
 
   return (
@@ -30,7 +30,13 @@ export default function Footer({ lang = "bilingual" }: FooterProps) {
                   {lang === "bn" ? "রঙের থিম নির্বাচন করুন" : "Color Palette Switcher"}
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#ded5c5] text-stone-700 uppercase tracking-wide">
-                  {theme === "blue" ? "Altheian Blue" : "Classic Paper"}
+                  {theme === "blue"
+                    ? lang === "bn"
+                      ? "আলথিয়ান ব্লু"
+                      : "Altheian Blue"
+                    : lang === "bn"
+                      ? "ক্লাসিক পেপার"
+                      : "Classic Paper"}
                 </span>
               </div>
               <p className="text-xs text-stone-600 mt-0.5 font-sans">
@@ -170,13 +176,23 @@ export default function Footer({ lang = "bilingual" }: FooterProps) {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-[#ded5c5] flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-3">
-          <p>© {new Date().getFullYear()} Altheian Intelligence • All Rights Reserved.</p>
+          <p>
+            {lang === "bn"
+              ? `© ${new Date().getFullYear().toLocaleString("bn-BD", { useGrouping: false })} আলথিয়ান ইন্টেলিজেন্স • সর্বস্বত্ব সংরক্ষিত।`
+              : `© ${new Date().getFullYear()} Altheian Intelligence • All Rights Reserved.`}
+          </p>
           <div className="flex items-center gap-4">
-            <Link href="/faq" className="hover:underline">FAQ</Link>
+            <Link href="/faq" className="hover:underline">
+              {lang === "bn" ? "সাধারণ জিজ্ঞাসা" : "FAQ"}
+            </Link>
             <span>•</span>
-            <Link href="/methodology" className="hover:underline">{lang === "bn" ? "পদ্ধতি" : "Methodology"}</Link>
+            <Link href="/methodology" className="hover:underline">
+              {lang === "bn" ? "পদ্ধতি" : "Methodology"}
+            </Link>
             <span>•</span>
-            <Link href="/about" className="hover:underline">{lang === "bn" ? "পরিচিতি" : "About"}</Link>
+            <Link href="/about" className="hover:underline">
+              {lang === "bn" ? "পরিচিতি" : "About"}
+            </Link>
           </div>
         </div>
       </div>

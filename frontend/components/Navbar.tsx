@@ -102,6 +102,16 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
           }`}>
             <Globe className="w-3.5 h-3.5 ml-1.5 text-stone-500" />
             <button
+              onClick={() => setLang("bn")}
+              className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
+                lang === "bn"
+                  ? "bg-[#ffffff] text-stone-900 shadow-xs font-bold"
+                  : "text-stone-600 hover:text-stone-900"
+              }`}
+            >
+              বাংলা
+            </button>
+            <button
               onClick={() => setLang("bilingual")}
               className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
                 lang === "bilingual"
@@ -109,7 +119,7 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
                   : "text-stone-600 hover:text-stone-900"
               }`}
             >
-              Bilingual
+              {lang === "bn" ? "দ্বিভাষিক" : "Bilingual"}
             </button>
             <button
               onClick={() => setLang("en")}
@@ -120,16 +130,6 @@ export default function Navbar({ lang, setLang }: NavbarProps) {
               }`}
             >
               English
-            </button>
-            <button
-              onClick={() => setLang("bn")}
-              className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
-                lang === "bn"
-                  ? "bg-[#ffffff] text-stone-900 shadow-xs font-bold"
-                  : "text-stone-600 hover:text-stone-900"
-              }`}
-            >
-              বাংলা
             </button>
           </div>
 
