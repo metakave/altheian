@@ -120,7 +120,8 @@ class GDELTClient:
                                 "daily-sun", "newagebd", "jugantor", "kalerkantho", 
                                 "samakal", "newsnextbd", "unb", "bssnews",
                                 "channel24bd.tv", "starnews.com.bd", "news24bd.tv",
-                                "ekattor.tv", "somoynews.tv", "itvbd.com", "dbcnews.tv"
+                                "ekattor.tv", "somoynews.tv", "itvbd.com", "dbcnews.tv",
+                                "dailyamardesh.com"
                             ]) or (
                                 "bangladesh" in url.lower() and not any(bad in url.lower() for bad in [
                                     "dailystar.co.uk", "express.co.uk", "mirror.co.uk", "thesun.co.uk", "independent.co.uk"

@@ -29,6 +29,7 @@ BN_OUTLET_NAMES = {
     "Somoy TV": "সময় টিভি",
     "Independent TV": "ইন্ডিপেন্ডেন্ট টিভি",
     "DBC News": "ডিবিসি নিউজ",
+    "Amar Desh": "আমার দেশ",
 }
 
 # Bangladeshi Newspapers + TV News Channel Direct Feeds
@@ -123,6 +124,15 @@ FEED_CONFIGS = [
         "source_type": "tv",
         "category": "national",
         "url": "https://ekattor.tv/sitemap.php",
+    },
+    {
+        "name": "Amar Desh",
+        "slug": "amar-desh",
+        "domain": "dailyamardesh.com",
+        "type": "news_sitemap",
+        "source_type": "newspaper",
+        "category": "national",
+        "url": "https://www.dailyamardesh.com/news-sitemap.xml",
     },
 ]
 

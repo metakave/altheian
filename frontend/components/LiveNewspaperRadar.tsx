@@ -21,6 +21,7 @@ const OUTLET_BN: Record<string, string> = {
   "Somoy TV": "সময় টিভি",
   "Independent TV": "ইন্ডিপেন্ডেন্ট টিভি",
   "DBC News": "ডিবিসি নিউজ",
+  "Amar Desh": "আমার দেশ",
 };
 
 function isBengaliText(text?: string): boolean {
