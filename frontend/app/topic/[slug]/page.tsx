@@ -419,7 +419,7 @@ export default function TopicDetailPage({ params }: { params: Promise<{ slug: st
                     <div className="flex h-6 w-full overflow-hidden rounded-[4px] gap-[1.5px] bg-white/80 font-bold text-[10.5px] mb-4">
                       {breakdown.leftPct > 0 && (
                         <div
-                          className="flex items-center justify-center bg-[#003060] text-white truncate px-1"
+                          className="flex items-center justify-center leaning-left truncate px-1"
                           style={{ width: `${breakdown.leftPct}%` }}
                         >
                           {breakdown.leftPct >= 16
@@ -429,7 +429,7 @@ export default function TopicDetailPage({ params }: { params: Promise<{ slug: st
                       )}
                       {breakdown.centerPct > 0 && (
                         <div
-                          className="flex items-center justify-center bg-[#fef08a] text-black truncate px-1"
+                          className="flex items-center justify-center leaning-center truncate px-1"
                           style={{ width: `${breakdown.centerPct}%` }}
                         >
                           {breakdown.centerPct >= 16
@@ -439,7 +439,7 @@ export default function TopicDetailPage({ params }: { params: Promise<{ slug: st
                       )}
                       {breakdown.rightPct > 0 && (
                         <div
-                          className="flex items-center justify-center bg-[#bae6fd] text-[#002040] truncate px-1"
+                          className="flex items-center justify-center leaning-right truncate px-1"
                           style={{ width: `${breakdown.rightPct}%` }}
                         >
                           {breakdown.rightPct >= 16
@@ -489,7 +489,7 @@ export default function TopicDetailPage({ params }: { params: Promise<{ slug: st
                 <section className="py-6">
                   <div
                     className={`rounded-lg p-1.5 ${
-                      topic.leaning.blind_spot === "left" ? "bg-[#003060]" : "bg-[#bae6fd]"
+                      topic.leaning.blind_spot === "left" ? "leaning-left" : "leaning-right"
                     }`}
                   >
                     <div className="rounded-md bg-white p-3.5">

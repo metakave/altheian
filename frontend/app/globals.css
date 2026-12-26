@@ -205,3 +205,41 @@ body {
 [data-theme="blue"] .border-emerald-800 {
   border-color: #003060 !important;
 }
+
+/* =========================================================
+   POLITICAL LEANING COLOR TOKENS (THEME-AWARE)
+   Blue theme:  Left = Navy (#003060), Center = Light Yellow (#fef08a), Right = Light Blue (#bae6fd)
+   Paper theme: Left = Dark Chocolate (#3e2723), Center = Light Yellow (#fef08a), Right = Light Brown (#c8a27a)
+   ========================================================= */
+
+[data-theme="blue"] .leaning-left {
+  background-color: #003060;
+  color: #ffffff;
+  border-color: #002244;
+}
+[data-theme="blue"] .leaning-center {
+  background-color: #fef08a;
+  color: #000000;
+  border-color: #eab308;
+}
+[data-theme="blue"] .leaning-right {
+  background-color: #bae6fd;
+  color: #002040;
+  border-color: #7dd3fc;
+}
+
+[data-theme="paper"] .leaning-left {
+  background-color: #3e2723;
+  color: #ffffff;
+  border-color: #2b1b18;
+}
+[data-theme="paper"] .leaning-center {
+  background-color: #fef08a;
+  color: #000000;
+  border-color: #eab308;
+}
+[data-theme="paper"] .leaning-right {
+  background-color: #c8a27a;
+  color: #1c1208;
+  border-color: #b08963;
+}

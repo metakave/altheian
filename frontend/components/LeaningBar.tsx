@@ -59,15 +59,15 @@ export default function LeaningBar({
           aria-label={`Coverage leaning: ${activeLabel.en}`}
         >
           <div
-            className="h-full bg-[#003060] transition-all"
+            className="h-full leaning-left transition-all"
             style={{ width: `${seg.left}%`, opacity: seg.hasData ? 1 : 0.45 }}
           />
           <div
-            className="h-full bg-[#fef08a] transition-all"
+            className="h-full leaning-center transition-all"
             style={{ width: `${seg.center}%`, opacity: seg.hasData ? 1 : 0.6 }}
           />
           <div
-            className="h-full bg-[#bae6fd] transition-all"
+            className="h-full leaning-right transition-all"
             style={{ width: `${seg.right}%`, opacity: seg.hasData ? 1 : 0.6 }}
           />
         </div>
@@ -105,21 +105,21 @@ export default function LeaningBar({
         className={`flex ${barHeight} w-full overflow-hidden rounded-[4px] gap-[1.5px] bg-white/80 font-bold ${textSize} leading-none`}
       >
         <div
-          className="flex items-center justify-center px-1 truncate bg-[#003060] text-white"
+          className="flex items-center justify-center px-1 truncate leaning-left"
           style={{ width: `${seg.left}%` }}
           title={`${lang === "bn" ? LABELS.left.bn : LABELS.left.en}: ${formatNumber(seg.left, lang)}%`}
         >
           {seg.left >= 18 ? `${lang === "bn" ? "বাম" : "L"}${seg.hasData ? ` ${formatNumber(seg.left, lang)}%` : ""}` : ""}
         </div>
         <div
-          className="flex items-center justify-center px-1 truncate bg-[#fef08a] text-black"
+          className="flex items-center justify-center px-1 truncate leaning-center"
           style={{ width: `${seg.center}%` }}
           title={`${lang === "bn" ? LABELS.center.bn : LABELS.center.en}: ${formatNumber(seg.center, lang)}%`}
         >
           {seg.center >= 18 ? `${lang === "bn" ? "মধ্য" : "C"}${seg.hasData ? ` ${formatNumber(seg.center, lang)}%` : ""}` : ""}
         </div>
         <div
-          className="flex items-center justify-center px-1 truncate bg-[#bae6fd] text-[#002040]"
+          className="flex items-center justify-center px-1 truncate leaning-right"
           style={{ width: `${seg.right}%` }}
           title={`${lang === "bn" ? LABELS.right.bn : LABELS.right.en}: ${formatNumber(seg.right, lang)}%`}
         >

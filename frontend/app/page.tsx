@@ -614,9 +614,9 @@ export default function HomePage() {
                       const bs = topic.leaning?.blind_spot;
                       const frameClass =
                         bs === "left"
-                          ? "bg-[#003060]"
+                          ? "leaning-left"
                           : bs === "right"
-                            ? "bg-[#bae6fd]"
+                            ? "leaning-right"
                             : idx % 2 === 0
                               ? "bg-[#003060]"
                               : "bg-[#0b82c6]";
