@@ -35,13 +35,7 @@ export default function LeaningMeter({ leaning, lang }: LeaningMeterProps) {
           {lang === "bn" ? "রাজনৈতিক অবস্থান:" : "Political Leaning:"}
         </span>
         <span
-          className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
-            leaning.label === "left"
-              ? "bg-blue-100 text-blue-950 border-blue-300"
-              : leaning.label === "right"
-                ? "bg-rose-100 text-rose-950 border-rose-300"
-                : "bg-stone-100 text-stone-900 border-stone-300"
-          }`}
+          className={`text-[11px] font-bold px-2 py-0.5 rounded-full border bg-[#0b82c6] text-white border-[#096da6]`}
         >
           {name}
           {noData ? (lang === "bn" ? " (অপর্যাপ্ত তথ্য)" : " (limited data)") : ""}

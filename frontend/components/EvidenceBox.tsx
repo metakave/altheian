@@ -82,8 +82,8 @@ export default function EvidenceBox({ data, lang }: EvidenceBoxProps) {
         {/* Unclear */}
         <div className="rounded-xl bg-[#ffffff] p-5 border-t-4 border-t-rose-700 border border-[#130f40]/15 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 text-rose-900 font-bold text-sm mb-3">
-              <HelpCircle className="w-4 h-4 text-rose-700" />
+            <div className="flex items-center gap-2 text-black font-bold text-sm mb-3">
+              <HelpCircle className="w-4 h-4 text-black" />
               <span>{lang === "bn" ? "অস্পষ্ট বা অনুচ্চারিত (Unclear)" : "Unresolved / Unclear"}</span>
             </div>
             <ul className="space-y-3 text-[15.5px] text-[#130f40]">

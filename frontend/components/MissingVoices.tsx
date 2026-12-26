@@ -70,7 +70,7 @@ export default function MissingVoices({ missingVoices, lang }: MissingVoicesProp
                   <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-[#0b82c6] text-white border-[#096da6]">
                     {meta.label}
                   </span>
-                  <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
+                  <AlertCircle className="w-3.5 h-3.5 text-black" />
                 </div>
 
                 <p className="text-xs font-semibold text-[#130f40] leading-relaxed mb-2">

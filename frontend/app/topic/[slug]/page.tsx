@@ -340,7 +340,7 @@ export default function TopicDetailPage({ params }: { params: Promise<{ slug: st
                     <dt className="text-stone-600">
                       {lang === "bn" ? "বাম-ঘেঁষা" : "Leaning Left"}
                     </dt>
-                    <dd className="font-bold font-mono text-[#e05d3a]">
+                    <dd className="font-bold font-mono text-black">
                       {formatNumber(breakdown.groups.left.length, lang)}
                     </dd>
                   </div>

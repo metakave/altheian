@@ -28,13 +28,13 @@ export default function SourceComparisonTable({ articles, lang }: SourceComparis
       case "investigative":
         return { bg: "bg-teal-100 text-teal-950 border-teal-300", label: lang === "bn" ? "অনুসন্ধানী প্রতিবেদন" : "Investigative" };
       case "left-leaning":
-        return { bg: "bg-rose-100 text-rose-950 border-rose-300", label: lang === "bn" ? "বামঘেঁষা" : "Left-Leaning" };
+        return { bg: "bg-[#0b82c6] text-white border-[#096da6]", label: lang === "bn" ? "বামঘেঁষা" : "Left-Leaning" };
       case "centre-left":
         return { bg: "bg-cyan-100 text-cyan-950 border-cyan-300", label: lang === "bn" ? "মধ্যম-বাম" : "Centre-Left" };
       case "centre-right":
         return { bg: "bg-orange-100 text-orange-950 border-orange-300", label: lang === "bn" ? "মধ্যম-ডান" : "Centre-Right" };
       case "right-leaning":
-        return { bg: "bg-red-100 text-red-950 border-red-300", label: lang === "bn" ? "ডানঘেঁষা" : "Right-Leaning" };
+        return { bg: "bg-[#0b82c6] text-white border-[#096da6]", label: lang === "bn" ? "ডানঘেঁষা" : "Right-Leaning" };
       case "nationalist":
         return { bg: "bg-amber-100 text-amber-950 border-amber-300", label: lang === "bn" ? "জাতীয়তাবাদী বয়ান" : "Nationalist" };
       case "religious-political":
@@ -42,7 +42,7 @@ export default function SourceComparisonTable({ articles, lang }: SourceComparis
       case "corporate-interest aligned":
         return { bg: "bg-slate-100 text-slate-950 border-slate-300", label: lang === "bn" ? "কর্পোরেট স্বার্থঘনিষ্ঠ" : "Corporate-Aligned" };
       case "sensationalist":
-        return { bg: "bg-rose-100 text-rose-950 border-rose-300", label: lang === "bn" ? "চটকদার / অতিরঞ্জিত" : "Sensationalist" };
+        return { bg: "bg-[#0b82c6] text-white border-[#096da6]", label: lang === "bn" ? "চটকদার / অতিরঞ্জিত" : "Sensationalist" };
       case "centrist":
         return { bg: "bg-stone-100 text-stone-900 border-stone-300", label: lang === "bn" ? "ভারসাম্যপূর্ণ / নিরপেক্ষ" : "Centrist / Factual" };
       case "unclear":
@@ -59,9 +59,9 @@ export default function SourceComparisonTable({ articles, lang }: SourceComparis
       case "positive":
         return "bg-emerald-50 text-emerald-900 border-emerald-200";
       case "negative":
-        return "bg-rose-50 text-rose-900 border-rose-200";
+        return "bg-[#0b82c6] text-white border-[#096da6]";
       case "alarmist":
-        return "bg-rose-100 text-rose-950 border-rose-300";
+        return "bg-[#0b82c6] text-white border-[#096da6]";
       case "analytical":
         return "bg-emerald-100 text-emerald-950 border-emerald-300";
       case "neutral":
@@ -238,13 +238,13 @@ export default function SourceComparisonTable({ articles, lang }: SourceComparis
                 {/* What This Outlet Omitted (Section 4.D & 4.G) */}
                 {item.omissions && item.omissions.length > 0 && (
                   <div className="mb-3 bg-rose-50/80 p-3 rounded-lg border border-rose-200">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-rose-950 mb-1">
-                      <EyeOff className="w-3 h-3 text-rose-700" />
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-black mb-1">
+                      <EyeOff className="w-3 h-3 text-black" />
                       <span>{lang === "bn" ? "প্রতিবেদনে যা অনুচ্চারিত ছিল (Omissions)" : "What This Outlet Omitted"}</span>
                     </div>
                     <ul className="space-y-1">
                       {item.omissions.map((om, omIdx) => (
-                        <li key={omIdx} className="text-xs text-rose-950 font-medium">
+                        <li key={omIdx} className="text-xs text-black font-medium">
                           • {om}
                         </li>
                       ))}

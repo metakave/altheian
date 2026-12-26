@@ -203,7 +203,7 @@ export default function AboutPage() {
             {/* Difference Card 4 */}
             <div className="p-5 rounded-2xl border border-[#130f40]/10 bg-[#faf6ee]">
               <div className="flex items-center gap-2 mb-2 font-serif font-bold text-base text-[#130f40]">
-                <EyeOff className="w-4 h-4 text-rose-700" />
+                <EyeOff className="w-4 h-4 text-black" />
                 <span>{lang === "bn" ? "অনুপস্থিত কণ্ঠস্বর ও দৃষ্টিভঙ্গি (Missing Voices)" : "Missing Voices & Public Scrutiny"}</span>
               </div>
               <p className="text-xs sm:text-sm text-[#130f40]/80 font-medium leading-relaxed">
