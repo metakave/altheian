@@ -2,6 +2,7 @@
 
 import { ExternalLink, Quote, EyeOff, Layers, BadgeCheck, Compass, CheckCircle2, XCircle, FileText } from "lucide-react";
 import { TopicArticle } from "@/lib/api";
+import { localizeOutletName } from "@/lib/bn";
 
 interface SourceComparisonProps {
   articles: TopicArticle[];
@@ -98,24 +99,31 @@ export default function SourceComparisonTable({ articles, lang }: SourceComparis
             >
               <div>
                 {/* Header: Outlet name & Leaning pill */}
-                <div className="flex items-start justify-between gap-2 mb-3">
-                  <div>
-                    <span className="text-base font-serif font-bold text-[#130f40] tracking-tight">
-                      {outlet?.name || "News Outlet"}
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+                  <div className="min-w-0">
+                    <span className="text-base font-serif font-bold text-[#130f40] tracking-tight block">
+                      {localizeOutletName(outlet?.name || "News Outlet", lang)}
                     </span>
-                    <span className="block text-[11px] text-[#130f40]/85 font-mono font-bold">
+                    <span className="block text-[11px] text-[#130f40]/75 font-mono font-bold truncate">
                       {outlet?.domain}
                     </span>
                   </div>
 
-                  <div className="flex flex-col items-end gap-1">
-                    <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${tendencyBadge.bg} flex items-center gap-1 border`}>
-                      <Compass className="w-3 h-3" />
+                  <div className="flex flex-wrap sm:flex-col items-center sm:items-end gap-1.5 sm:gap-1 shrink-0">
+                    <span className={`text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full ${tendencyBadge.bg} inline-flex items-center gap-1 border whitespace-nowrap`}>
+                      <Compass className="w-3 h-3 shrink-0" />
                       {tendencyBadge.label}
                     </span>
-                    <span className="text-[10px] text-[#130f40] flex items-center gap-0.5 font-bold">
-                      <BadgeCheck className="w-3 h-3 text-emerald-700" />
-                      {lang === "bn" ? "নির্ভরযোগ্যতা:" : "Confidence:"} {item.confidence_level}
+                    <span className="text-[10px] text-[#130f40] inline-flex items-center gap-0.5 font-bold whitespace-nowrap">
+                      <BadgeCheck className="w-3 h-3 text-emerald-700 shrink-0" />
+                      {lang === "bn" ? "নির্ভরযোগ্যতা:" : "Confidence:"}{" "}
+                      {lang === "bn"
+                        ? item.confidence_level === "high"
+                          ? "উচ্চ"
+                          : item.confidence_level === "medium"
+                            ? "মাঝারি"
+                            : "নিম্ন"
+                        : item.confidence_level}
                     </span>
                   </div>
                 </div>

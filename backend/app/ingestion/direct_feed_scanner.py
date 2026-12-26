@@ -15,22 +15,30 @@ logger = logging.getLogger("altheian.feeds")
 # In-memory cache for fast responsive delivery
 FEED_CACHE: Dict[str, Any] = {"timestamp": 0, "data": {}}
 
-# Bengali newspaper names for editorial briefs
+# Bengali outlet names for editorial briefs
 BN_OUTLET_NAMES = {
     "The Daily Star": "দ্য ডেইলি স্টার",
     "Prothom Alo": "প্রথম আলো",
     "Dhaka Tribune": "ঢাকা ট্রিবিউন",
     "Bangla Tribune": "বাংলা ট্রিবিউন",
-    "Daily Ittefaq": "দৈনিক ইত্তেফাক"
+    "Daily Ittefaq": "দৈনিক ইত্তেফাক",
+    "Channel 24": "চ্যানেল ২৪",
+    "Star News": "স্টার নিউজ",
+    "News 24": "নিউজ ২৪",
+    "Ekattor TV": "একাত্তর টিভি",
+    "Somoy TV": "সময় টিভি",
+    "Independent TV": "ইন্ডিপেন্ডেন্ট টিভি",
+    "DBC News": "ডিবিসি নিউজ",
 }
 
-# 5 Top Bangladeshi Newspaper Feeds specified in initial-draft.md
+# Bangladeshi Newspapers + TV News Channel Direct Feeds
 FEED_CONFIGS = [
     {
         "name": "The Daily Star",
         "slug": "the-daily-star",
         "domain": "thedailystar.net",
         "type": "rss",
+        "source_type": "newspaper",
         "category": "politics",
         "url": "https://www.thedailystar.net/taxonomy/term/283525/rss.xml",
     },
@@ -39,6 +47,7 @@ FEED_CONFIGS = [
         "slug": "prothom-alo",
         "domain": "prothomalo.com",
         "type": "rss",
+        "source_type": "newspaper",
         "category": "national",
         "url": "https://www.prothomalo.com/feed",
     },
@@ -47,6 +56,7 @@ FEED_CONFIGS = [
         "slug": "dhaka-tribune",
         "domain": "dhakatribune.com",
         "type": "news_sitemap",
+        "source_type": "newspaper",
         "category": "politics",
         "url": "https://www.dhakatribune.com/news-sitemap.xml",
     },
@@ -55,6 +65,7 @@ FEED_CONFIGS = [
         "slug": "bangla-tribune",
         "domain": "banglatribune.com",
         "type": "news_sitemap",
+        "source_type": "newspaper",
         "category": "politics",
         "url": "https://www.banglatribune.com/news-sitemap.xml",
     },
@@ -63,8 +74,55 @@ FEED_CONFIGS = [
         "slug": "daily-ittefaq",
         "domain": "ittefaq.com.bd",
         "type": "news_sitemap",
+        "source_type": "newspaper",
         "category": "national",
         "url": "https://www.ittefaq.com.bd/news-sitemap.xml",
+    },
+    # --- TV News Channels (verified public feeds) ---
+    {
+        "name": "Channel 24",
+        "slug": "channel-24",
+        "domain": "channel24bd.tv",
+        "type": "news_sitemap",
+        "source_type": "tv",
+        "category": "national",
+        "url": "https://www.channel24bd.tv/news-sitemap.xml",
+    },
+    {
+        "name": "Star News",
+        "slug": "star-news",
+        "domain": "starnews.com.bd",
+        "type": "news_sitemap",
+        "source_type": "tv",
+        "category": "national",
+        "url": "https://starnews.com.bd/news-sitemap.xml",
+    },
+    {
+        "name": "News 24",
+        "slug": "news-24",
+        "domain": "news24bd.tv",
+        "type": "rss",
+        "source_type": "tv",
+        "category": "national",
+        "url": "https://www.news24bd.tv/rss.xml",
+    },
+    {
+        "name": "Independent TV",
+        "slug": "independent-tv",
+        "domain": "itvbd.com",
+        "type": "news_sitemap",
+        "source_type": "tv",
+        "category": "national",
+        "url": "https://www.itvbd.com/news-sitemap.xml",
+    },
+    {
+        "name": "Ekattor TV",
+        "slug": "ekattor-tv",
+        "domain": "ekattor.tv",
+        "type": "news_sitemap",
+        "source_type": "tv",
+        "category": "national",
+        "url": "https://ekattor.tv/sitemap.php",
     },
 ]
 
@@ -116,11 +174,24 @@ class DirectFeedScanner:
             return_exceptions=True
         )
 
-        # Reconstruct results
+        # Reconstruct results with strict cross-source URL & headline deduplication
         enriched_dict: Dict[str, List[Dict[str, Any]]] = {cfg["name"]: [] for cfg in FEED_CONFIGS}
+        seen_urls = set()
+        seen_titles = set()
         for item in enriched_articles:
-            if isinstance(item, dict) and "source" in item:
-                enriched_dict[item["source"]].append(item)
+            if not (isinstance(item, dict) and "source" in item):
+                continue
+            raw_url = (item.get("url") or "").split("#")[0].split("?")[0].rstrip("/").lower()
+            raw_title = re.sub(r"[^\w\u0980-\u09FF]+", " ", (item.get("title") or "").lower()).strip()
+            if raw_url and raw_url in seen_urls:
+                continue
+            if raw_title and raw_title in seen_titles:
+                continue
+            if raw_url:
+                seen_urls.add(raw_url)
+            if raw_title:
+                seen_titles.add(raw_title)
+            enriched_dict[item["source"]].append(item)
 
         # Cache results
         FEED_CACHE["timestamp"] = now
@@ -140,6 +211,19 @@ class DirectFeedScanner:
                 resp = await self.client.get(item["url"], timeout=4.0)
                 if resp.status_code == 200:
                     soup = BeautifulSoup(resp.text, "html.parser")
+                    # If the sitemap lacked a proper headline (e.g., numeric slug like Ekattor TV), read og:title / <title>
+                    if not item.get("title") or item["title"].strip().isdigit() or len(item["title"].strip()) < 6:
+                        og_title = soup.find("meta", property="og:title")
+                        if og_title and og_title.get("content"):
+                            clean_title = html.unescape(og_title["content"]).strip()
+                            clean_title = re.sub(r'(\s*\|\s*.*|\s*-\s*(একাত্তর|Ekattor|DBC|সময়|Somoy|Channel 24|Star News|News 24|Independent)).*$', '', clean_title)
+                            if clean_title:
+                                item["title"] = clean_title
+                        elif soup.title and soup.title.string:
+                            clean_title = html.unescape(soup.title.string).strip()
+                            if clean_title:
+                                item["title"] = clean_title
+
                     og = soup.find("meta", property="og:description")
                     meta = soup.find("meta", attrs={"name": "description"})
                     desc = ""
@@ -223,12 +307,22 @@ class DirectFeedScanner:
         root = ET.fromstring(response.text)
         articles = []
 
-        for u in root.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}url"):
-            loc_node = u.find("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+        # Support both sitemap 0.9 and legacy sitemap 0.84 namespaces (e.g. Ekattor TV)
+        url_nodes = root.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}url")
+        loc_tag = "{http://www.sitemaps.org/schemas/sitemap/0.9}loc"
+        if not url_nodes:
+            url_nodes = root.findall(".//{http://www.google.com/schemas/sitemap/0.84}url")
+            loc_tag = "{http://www.google.com/schemas/sitemap/0.84}loc"
+
+        for u in url_nodes:
+            loc_node = u.find(loc_tag)
             if loc_node is None or not loc_node.text:
                 continue
 
             link = loc_node.text.strip()
+            # Skip root homepage entries
+            if link.rstrip("/") == f"https://{config['domain']}" or link.rstrip("/") == f"https://www.{config['domain']}":
+                continue
 
             # Filter for political or national stories
             is_relevant = any(k in link.lower() for k in ["politics", "bangladesh", "national", "parliament", "country", "bnp", "govt"])
@@ -243,13 +337,14 @@ class DirectFeedScanner:
                 raw_title = title_node.text.strip()
                 title = re.sub(r'<[^>]+>', '', raw_title).strip()
             else:
-                # Fallback: extract slug from URL
+                # Fallback: extract slug from URL (replaced by og:title during enrichment if numeric)
                 title = link.rstrip("/").split("/")[-1].replace("-", " ").title()
 
             articles.append({
                 "source": config["name"],
                 "slug": config["slug"],
                 "domain": config["domain"],
+                "source_type": config.get("source_type", "newspaper"),
                 "title": title,
                 "url": link,
                 "pub_date": pub_node.text.strip() if pub_node is not None and pub_node.text else "",

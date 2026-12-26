@@ -26,9 +26,9 @@ export default function EvidenceBox({ data, lang }: EvidenceBoxProps) {
     <section className="bg-[#f2ece0] rounded-2xl border border-[#130f40]/15 p-6 shadow-xs">
       <div className="flex items-center justify-between mb-5 pb-3 border-b border-[#130f40]/15">
         <div>
-          <h3 className="text-lg font-serif font-bold text-[#130f40] flex items-center gap-2">
+          <h3 className="text-base sm:text-lg font-serif font-bold text-[#130f40] flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2.5">
             <span>{lang === "bn" ? "তথ্য যাচাই ও প্রমাণ বাক্স" : "Evidence Box"}</span>
-            <span className="text-[13.5px] font-sans font-semibold text-[#130f40]/80">
+            <span className="text-xs sm:text-[13px] font-sans font-semibold text-[#130f40]/75">
               {lang === "bn" ? "কী জানা গেছে • কী দাবি করা হয়েছে • কী অস্পষ্ট" : "What We Know • What Is Claimed • What Remains Unclear"}
             </span>
           </h3>

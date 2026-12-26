@@ -105,25 +105,25 @@ export default function LeaningBar({
         className={`flex ${barHeight} w-full overflow-hidden rounded-[4px] gap-[1.5px] bg-white/80 font-bold text-white ${textSize} leading-none`}
       >
         <div
-          className="flex items-center justify-center bg-[#e05d3a] px-1 truncate"
-          style={{ width: `${seg.left}%`, opacity: seg.hasData ? 1 : 0.45 }}
+          className={`flex items-center justify-center px-1 truncate ${seg.hasData ? "bg-[#e05d3a]" : "bg-[#f1b6a6] text-stone-900"}`}
+          style={{ width: `${seg.left}%` }}
           title={`${lang === "bn" ? LABELS.left.bn : LABELS.left.en}: ${formatNumber(seg.left, lang)}%`}
         >
-          {seg.left >= 18 ? `${lang === "bn" ? "বাম" : "L"} ${seg.hasData ? `${formatNumber(seg.left, lang)}%` : ""}` : ""}
+          {seg.left >= 18 ? `${lang === "bn" ? "বাম" : "L"}${seg.hasData ? ` ${formatNumber(seg.left, lang)}%` : ""}` : ""}
         </div>
         <div
-          className="flex items-center justify-center bg-[#52606d] px-1 truncate"
-          style={{ width: `${seg.center}%`, opacity: seg.hasData ? 1 : 0.45 }}
+          className={`flex items-center justify-center px-1 truncate ${seg.hasData ? "bg-[#52606d]" : "bg-[#cbd5e1] text-stone-900"}`}
+          style={{ width: `${seg.center}%` }}
           title={`${lang === "bn" ? LABELS.center.bn : LABELS.center.en}: ${formatNumber(seg.center, lang)}%`}
         >
-          {seg.center >= 18 ? `${lang === "bn" ? "মধ্য" : "C"} ${seg.hasData ? `${formatNumber(seg.center, lang)}%` : ""}` : ""}
+          {seg.center >= 18 ? `${lang === "bn" ? "মধ্য" : "C"}${seg.hasData ? ` ${formatNumber(seg.center, lang)}%` : ""}` : ""}
         </div>
         <div
-          className="flex items-center justify-center bg-[#0b82c6] px-1 truncate"
-          style={{ width: `${seg.right}%`, opacity: seg.hasData ? 1 : 0.45 }}
+          className={`flex items-center justify-center px-1 truncate ${seg.hasData ? "bg-[#0b82c6]" : "bg-[#9fd0ec] text-stone-900"}`}
+          style={{ width: `${seg.right}%` }}
           title={`${lang === "bn" ? LABELS.right.bn : LABELS.right.en}: ${formatNumber(seg.right, lang)}%`}
         >
-          {seg.right >= 18 ? `${lang === "bn" ? "ডান" : "R"} ${seg.hasData ? `${formatNumber(seg.right, lang)}%` : ""}` : ""}
+          {seg.right >= 18 ? `${lang === "bn" ? "ডান" : "R"}${seg.hasData ? ` ${formatNumber(seg.right, lang)}%` : ""}` : ""}
         </div>
       </div>
 

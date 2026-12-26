@@ -14,6 +14,13 @@ const OUTLET_BN: Record<string, string> = {
   "Dhaka Tribune": "ঢাকা ট্রিবিউন",
   "Bangla Tribune": "বাংলা ট্রিবিউন",
   "Daily Ittefaq": "দৈনিক ইত্তেফাক",
+  "Channel 24": "চ্যানেল ২৪",
+  "Star News": "স্টার নিউজ",
+  "News 24": "নিউজ ২৪",
+  "Ekattor TV": "একাত্তর টিভি",
+  "Somoy TV": "সময় টিভি",
+  "Independent TV": "ইন্ডিপেন্ডেন্ট টিভি",
+  "DBC News": "ডিবিসি নিউজ",
 };
 
 function isBengaliText(text?: string): boolean {
@@ -57,12 +64,23 @@ export default function LiveNewspaperRadar({ lang }: LiveNewspaperRadarProps) {
 
   if (!feeds && !loading) return null;
 
-  // Flatten or filter articles
+  // Flatten or filter articles with strict URL & headline deduplication
   const allArticles: any[] = [];
+  const seenUrls = new Set<string>();
+  const seenTitles = new Set<string>();
   if (feeds) {
     Object.entries(feeds).forEach(([srcName, items]) => {
       if (selectedSource === "all" || selectedSource === srcName) {
-        items.forEach((it) => allArticles.push({ ...it, source: srcName }));
+        items.forEach((it) => {
+          const normUrl = (it.url || "").split("#")[0].split("?")[0].replace(/\/+$/, "").toLowerCase();
+          const activeTitle = lang === "bn" && it.title_bn ? it.title_bn : (it.title || "");
+          const normTitle = activeTitle.toLowerCase().replace(/[^\w\u0980-\u09FF]+/g, " ").trim();
+          if (normUrl && seenUrls.has(normUrl)) return;
+          if (normTitle && seenTitles.has(normTitle)) return;
+          if (normUrl) seenUrls.add(normUrl);
+          if (normTitle) seenTitles.add(normTitle);
+          allArticles.push({ ...it, source: srcName });
+        });
       }
     });
   }
@@ -89,12 +107,12 @@ export default function LiveNewspaperRadar({ lang }: LiveNewspaperRadarProps) {
           </div>
 
           <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 flex items-center gap-2">
-            <span>{lang === "bn" ? "শীর্ষ ৫ দৈনিকের তাজা সংবাদ ও সংবাদ সংক্ষেপ" : "Live Radar: Headlines & News Briefs"}</span>
+            <span>{lang === "bn" ? "শীর্ষ দৈনিক ও টিভি চ্যানেলের তাজা সংবাদ" : "Live Radar: Newspapers & TV News Channels"}</span>
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 font-sans mt-1">
             {lang === "bn" 
-              ? "প্রথম আলো, ডেইলি স্টার, ঢাকা ট্রিবিউন, বাংলা ট্রিবিউন ও ইত্তেফাক থেকে সরাসরি সংগৃহীত শিরোনাম ও দ্রুত সারসংক্ষেপ" 
-              : "Real-time political and national stories streamed directly from official newsroom XML feeds with instant editorial briefs"}
+              ? "প্রথম আলো, ডেইলি স্টার, ঢাকা ট্রিবিউন, ইত্তেফাকসহ চ্যানেল ২৪, স্টার নিউজ, নিউজ ২৪, ইন্ডিপেন্ডেন্ট ও একাত্তর টিভি থেকে সরাসরি সংগৃহীত শিরোনাম ও সারসংক্ষেপ" 
+              : "Real-time stories streamed directly from official Bangladeshi newspaper and TV newsroom feeds with instant editorial briefs"}
           </p>
         </div>
 
@@ -153,21 +171,21 @@ export default function LiveNewspaperRadar({ lang }: LiveNewspaperRadarProps) {
               >
                 <div>
                   {/* Outlet & Timestamp Meta Row */}
-                  <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[#ede4d4]">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                      <span className="font-serif font-bold text-xs text-stone-900 bg-white/70 px-2 py-0.5 rounded border border-[#ded5c5]">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 mb-3 pb-2 border-b border-[#ede4d4]">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse shrink-0"></span>
+                      <span className="font-serif font-bold text-xs text-stone-900 bg-white/70 px-2 py-0.5 rounded border border-[#ded5c5] whitespace-nowrap">
                         {lang === "bn" ? OUTLET_BN[art.source] || art.source : art.source}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold tracking-wider uppercase text-emerald-900 bg-emerald-100/70 px-1.5 py-0.5 rounded border border-emerald-200">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-[10px] font-bold tracking-wider uppercase text-emerald-900 bg-emerald-100/70 px-1.5 py-0.5 rounded border border-emerald-200 whitespace-nowrap">
                         {lang === "bn" ? "সংবাদ সংক্ষেপ" : "Brief"}
                       </span>
                       {art.pub_date && (
-                        <span className="text-[11px] text-stone-600 font-mono flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-stone-400" />
+                        <span className="text-[11px] text-stone-600 font-mono inline-flex items-center gap-1 whitespace-nowrap">
+                          <Clock className="w-3 h-3 text-stone-400 shrink-0" />
                           {formatPubDate(art.pub_date, lang)}
                         </span>
                       )}

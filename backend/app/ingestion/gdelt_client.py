@@ -113,12 +113,14 @@ class GDELTClient:
                             if not url.startswith("http"):
                                 continue
 
-                            # Check genuine Bangladesh news
+                            # Check genuine Bangladesh news (newspapers + TV channels)
                             is_bangladesh = any(dom in url.lower() for dom in [
                                 ".bd", "prothomalo", "thedailystar", "dhakatribune", 
                                 "banglatribune", "ittefaq", "bdnews24", "tbsnews", 
                                 "daily-sun", "newagebd", "jugantor", "kalerkantho", 
-                                "samakal", "newsnextbd", "unb", "bssnews"
+                                "samakal", "newsnextbd", "unb", "bssnews",
+                                "channel24bd.tv", "starnews.com.bd", "news24bd.tv",
+                                "ekattor.tv", "somoynews.tv", "itvbd.com", "dbcnews.tv"
                             ]) or (
                                 "bangladesh" in url.lower() and not any(bad in url.lower() for bad in [
                                     "dailystar.co.uk", "express.co.uk", "mirror.co.uk", "thesun.co.uk", "independent.co.uk"

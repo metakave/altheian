@@ -4,6 +4,7 @@ from sqlalchemy import select, func, desc, update
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 import asyncio
+import re
 
 from app.db.database import get_db
 from app.db.models import Topic, Article, Outlet, TopicArticle
@@ -16,6 +17,27 @@ from app.ai.leaning import compute_leaning
 router = APIRouter()
 _ingestion_lock = asyncio.Lock()
 
+
+def _normalize_headline(text: Optional[str]) -> str:
+    if not text:
+        return ""
+    cleaned = re.sub(r"[^\w\u0980-\u09FF]+", " ", text.lower()).strip()
+    return cleaned
+
+
+def _headlines_are_duplicate(a: str, b: str, threshold: float = 0.78) -> bool:
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    toks_a = set(a.split())
+    toks_b = set(b.split())
+    if len(toks_a) < 4 or len(toks_b) < 4:
+        return False
+    overlap = len(toks_a & toks_b) / len(toks_a | toks_b)
+    return overlap >= threshold
+
+
 # --- Public Endpoints ---
 
 @router.get("/topics", response_model=List[TopicListCard])
@@ -25,7 +47,7 @@ async def list_topics(
     offset: int = 0,
     db: AsyncSession = Depends(get_db)
 ):
-    """Returns published topics for public reader with strict headline deduplication."""
+    """Returns published topics for public reader with strict EN/BN and near-duplicate headline deduplication."""
     query = select(Topic).where(Topic.status == "published").order_by(desc(Topic.is_featured), desc(Topic.published_at))
     if category and category != "all":
         query = query.where(Topic.category == category)
@@ -35,14 +57,22 @@ async def list_topics(
     topics = result.scalars().all()
     
     output = []
-    seen_headlines = set()
+    seen_en: List[str] = []
+    seen_bn: List[str] = []
 
     for t in topics:
-        norm_hl = (t.neutral_headline_en or "").strip().lower()
-        if norm_hl and norm_hl in seen_headlines:
+        norm_en = _normalize_headline(t.neutral_headline_en)
+        norm_bn = _normalize_headline(t.neutral_headline_bn)
+
+        if any(_headlines_are_duplicate(norm_en, prev) for prev in seen_en):
             continue
-        if norm_hl:
-            seen_headlines.add(norm_hl)
+        if any(_headlines_are_duplicate(norm_bn, prev) for prev in seen_bn):
+            continue
+
+        if norm_en:
+            seen_en.append(norm_en)
+        if norm_bn:
+            seen_bn.append(norm_bn)
 
         # Load associated outlets and counts
         art_query = (

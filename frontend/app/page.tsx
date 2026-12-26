@@ -62,10 +62,14 @@ export default function HomePage() {
     loadData();
   }, [selectedCategory]);
 
-  // Strict deduplication: prevent any identical headline or topic from showing twice
+  // Strict deduplication: prevent any identical slug, EN headline, or BN headline from showing twice
   const filteredTopics = useMemo(() => {
-    const seenHeadlines = new Set<string>();
+    const seenSlugs = new Set<string>();
+    const seenEn = new Set<string>();
+    const seenBn = new Set<string>();
     const q = searchQuery.toLowerCase();
+    const norm = (s?: string) => (s || "").toLowerCase().replace(/[^\w\u0980-\u09FF]+/g, " ").trim();
+
     return topics.filter((t) => {
       const matches =
         t.neutral_headline_en.toLowerCase().includes(q) ||
@@ -73,9 +77,15 @@ export default function HomePage() {
         t.outlets.some((o) => o.toLowerCase().includes(q));
       if (!matches) return false;
 
-      const normKey = (t.neutral_headline_en || "").trim().toLowerCase();
-      if (normKey && seenHeadlines.has(normKey)) return false;
-      if (normKey) seenHeadlines.add(normKey);
+      if (t.slug && seenSlugs.has(t.slug)) return false;
+      const keyEn = norm(t.neutral_headline_en);
+      const keyBn = norm(t.neutral_headline_bn);
+      if (keyEn && seenEn.has(keyEn)) return false;
+      if (keyBn && seenBn.has(keyBn)) return false;
+
+      if (t.slug) seenSlugs.add(t.slug);
+      if (keyEn) seenEn.add(keyEn);
+      if (keyBn) seenBn.add(keyBn);
       return true;
     });
   }, [topics, searchQuery]);
@@ -161,18 +171,18 @@ export default function HomePage() {
               </p>
 
               {/* Inline Editorial Stats Strip */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-[#ded5c5] text-xs font-medium text-stone-600">
-                <span>
+              <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 pt-4 border-t border-[#ded5c5] text-xs font-medium text-stone-600">
+                <span className="whitespace-nowrap">
                   <strong className="text-stone-900 font-bold">{formatNumber(stats.topicCount, lang)}</strong>{" "}
                   {lang === "bn" ? "টি তুলনামূলক প্রতিবেদন" : "analyzed stories"}
                 </span>
-                <span className="text-stone-300" aria-hidden="true">•</span>
-                <span>
+                <span className="hidden sm:inline text-stone-300" aria-hidden="true">•</span>
+                <span className="whitespace-nowrap">
                   <strong className="text-stone-900 font-bold">{formatNumber(stats.outletCount, lang)}</strong>{" "}
                   {lang === "bn" ? "টি গণমাধ্যম" : "outlets tracked"}
                 </span>
-                <span className="text-stone-300" aria-hidden="true">•</span>
-                <span>
+                <span className="hidden sm:inline text-stone-300" aria-hidden="true">•</span>
+                <span className="whitespace-nowrap">
                   <strong className="text-stone-900 font-bold">{formatNumber(stats.discrepancyCount, lang)}</strong>{" "}
                   {lang === "bn" ? "টি চিহ্নিত অসঙ্গতি" : "discrepancies flagged"}
                 </span>
