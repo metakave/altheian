@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import LiveNewspaperRadar from "@/components/LiveNewspaperRadar";
 import LeaningBar from "@/components/LeaningBar";
 import { formatNumber, localizeOutletName } from "@/lib/bn";
+import { renderStyledHeadline } from "@/lib/headline";
 import {
   ArrowRight,
   Layers,
@@ -331,11 +332,13 @@ export default function HomePage() {
                     <div className="mb-3">
                       <Link
                         href={`/topic/${leadTopic.slug}`}
-                        className="block font-serif font-extrabold text-[15px] leading-snug text-stone-900 hover:underline mb-1.5"
+                        className="block font-serif font-extrabold text-[15px] leading-snug text-black hover:underline mb-1.5"
                       >
-                        {lang === "bn"
-                          ? leadTopic.neutral_headline_bn
-                          : leadTopic.neutral_headline_en}
+                        {renderStyledHeadline(
+                          lang === "bn"
+                            ? leadTopic.neutral_headline_bn
+                            : leadTopic.neutral_headline_en
+                        )}
                       </Link>
                       <p className="text-[12.5px] leading-relaxed text-stone-600 line-clamp-3">
                         {lang === "bn"
@@ -356,9 +359,11 @@ export default function HomePage() {
                           <li key={`brief-${t.id}`} className="text-[12px] leading-snug">
                             <Link
                               href={`/topic/${t.slug}`}
-                              className="text-stone-700 hover:text-emerald-900 underline decoration-stone-300 underline-offset-2 line-clamp-2"
+                              className="text-black hover:text-emerald-900 underline decoration-stone-300 underline-offset-2 line-clamp-2"
                             >
-                              {lang === "bn" ? t.neutral_headline_bn : t.neutral_headline_en}
+                              {renderStyledHeadline(
+                                lang === "bn" ? t.neutral_headline_bn : t.neutral_headline_en
+                              )}
                             </Link>
                           </li>
                         ))}
@@ -377,11 +382,13 @@ export default function HomePage() {
                       <article key={`stack-${topic.id}`} className="py-3.5 first:pt-0 last:pb-0 group">
                         <Link
                           href={`/topic/${topic.slug}`}
-                          className="block font-serif font-extrabold text-[15px] leading-[1.22] text-stone-900 group-hover:underline line-clamp-3 mb-2"
+                          className="block font-serif font-extrabold text-[15px] leading-[1.22] text-black group-hover:underline line-clamp-3 mb-2"
                         >
-                          {lang === "bn"
-                            ? topic.neutral_headline_bn
-                            : topic.neutral_headline_en}
+                          {renderStyledHeadline(
+                            lang === "bn"
+                              ? topic.neutral_headline_bn
+                              : topic.neutral_headline_en
+                          )}
                         </Link>
                         <LeaningBar
                           leaning={topic.leaning}
@@ -425,17 +432,19 @@ export default function HomePage() {
                       )}
                     </div>
 
-                    <h2 className="text-2xl sm:text-[30px] font-serif font-extrabold text-stone-900 leading-[1.14] tracking-tight mb-2.5">
+                    <h2 className="text-2xl sm:text-[30px] font-serif font-extrabold text-black leading-[1.14] tracking-tight mb-2.5">
                       <Link href={`/topic/${leadTopic.slug}`} className="group-hover:underline">
-                        {lang === "bn"
-                          ? leadTopic.neutral_headline_bn
-                          : leadTopic.neutral_headline_en}
+                        {renderStyledHeadline(
+                          lang === "bn"
+                            ? leadTopic.neutral_headline_bn
+                            : leadTopic.neutral_headline_en
+                        )}
                       </Link>
                     </h2>
 
                     {lang === "bilingual" && (
-                      <p className="text-[15px] font-medium text-stone-600 leading-snug mb-3">
-                        {leadTopic.neutral_headline_bn}
+                      <p className="text-[15px] font-medium text-black leading-snug mb-3">
+                        {renderStyledHeadline(leadTopic.neutral_headline_bn)}
                       </p>
                     )}
 
@@ -516,17 +525,19 @@ export default function HomePage() {
                       </div>
 
                       {/* Headline */}
-                      <h3 className="text-[20px] sm:text-[22px] font-serif font-extrabold text-stone-900 leading-[1.18] tracking-tight mb-1.5">
+                      <h3 className="text-[20px] sm:text-[22px] font-serif font-extrabold text-black leading-[1.18] tracking-tight mb-1.5">
                         <Link href={`/topic/${topic.slug}`} className="group-hover:underline">
-                          {lang === "bn"
-                            ? topic.neutral_headline_bn
-                            : topic.neutral_headline_en}
+                          {renderStyledHeadline(
+                            lang === "bn"
+                              ? topic.neutral_headline_bn
+                              : topic.neutral_headline_en
+                          )}
                         </Link>
                       </h3>
 
                       {lang === "bilingual" && (
-                        <p className="text-[14px] font-medium text-stone-600 line-clamp-1 mb-2">
-                          {topic.neutral_headline_bn}
+                        <p className="text-[14px] font-medium text-black line-clamp-1 mb-2">
+                          {renderStyledHeadline(topic.neutral_headline_bn)}
                         </p>
                       )}
 
@@ -638,11 +649,13 @@ export default function HomePage() {
 
                             <Link
                               href={`/topic/${topic.slug}`}
-                              className="block font-serif font-extrabold text-[15px] leading-snug text-stone-900 hover:underline line-clamp-3 mb-3"
+                              className="block font-serif font-extrabold text-[15px] leading-snug text-black hover:underline line-clamp-3 mb-3"
                             >
-                              {lang === "bn"
-                                ? topic.neutral_headline_bn
-                                : topic.neutral_headline_en}
+                              {renderStyledHeadline(
+                                lang === "bn"
+                                  ? topic.neutral_headline_bn
+                                  : topic.neutral_headline_en
+                              )}
                             </Link>
 
                             <LeaningBar
